@@ -43,6 +43,7 @@ import {
 } from "./compat/openclaw.js";
 import { DEFAULT_SESSION_TTL_MS, PrivateClawProvider } from "./provider.js";
 import { DEFAULT_RELAY_BASE_URL } from "./relay-defaults.js";
+import { buildFinalizedInboundContext } from "./inbound-context.js";
 import { resolveRelayEndpoints } from "./relay-endpoints.js";
 import {
   buildManagedSessionQrLegacyLines,
@@ -911,20 +912,18 @@ class PrivateClawPluginRuntime {
       cfg,
       ctx: baseCtx,
     });
-    const finalizedCtx = runtime.reply.finalizeInboundContext(
-      {
-        ...baseCtx,
-        SessionKey: route.sessionKey,
-        ...(route.mainSessionKey !== route.sessionKey
-          ? { ParentSessionKey: route.mainSessionKey }
-          : {}),
-      },
-      {
-        forceBodyForAgent: true,
-        forceBodyForCommands: true,
-        forceChatType: true,
-        forceConversationLabel: true,
-      },
+    // Hosts >= 2026.6.1 finalize via the channel-inbound SDK (inbound event
+    // metadata is carried into reply dispatch); older hosts fall back to the
+    // legacy finalizeInboundContext, which is not deprecated there.
+    const inbound = await buildFinalizedInboundContext({
+      runtime,
+      baseCtx,
+      route,
+    });
+    const finalizedCtx = inbound.ctx;
+    this.providerOptions.onLog?.(
+      `[privateclaw] inbound_context_built session=${message.sessionId} path=${inbound.path}` +
+        (inbound.builderError ? ` error=${inbound.builderError}` : ""),
     );
     const storePath = runtime.session.resolveStorePath(
       readConfiguredSessionStorePath(cfg),

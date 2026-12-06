@@ -8,6 +8,7 @@ import {
   parsePrivateClawSessionDurationPreset,
   renderPrivateClawSetupGuidance,
   resolveOpenClawInstallFlagsFromVersion,
+  isOpenClawHostSupportedForInstall,
   resolveOpenClawNpmSourcePrefixFromVersion,
   resolvePrivateClawSetupSelection,
   runPrivateClawSetup,
@@ -133,33 +134,39 @@ test("parseOpenClawHostVersion extracts calendar versions from --version output"
   assert.equal(parseOpenClawHostVersion("something else"), undefined);
 });
 
-test("resolveOpenClawInstallFlagsFromVersion switches flags at OpenClaw 2026.4", () => {
-  assert.deepEqual(resolveOpenClawInstallFlagsFromVersion("2026.11.6"), [
-    "--force",
-    "--accept-capabilities",
-  ]);
-  assert.deepEqual(resolveOpenClawInstallFlagsFromVersion("2026.10.9"), [
-    "--force",
-    "--accept-capabilities",
-  ]);
-  assert.deepEqual(resolveOpenClawInstallFlagsFromVersion("2026.4.24"), [
-    "--force",
-    "--accept-capabilities",
-  ]);
-  assert.deepEqual(resolveOpenClawInstallFlagsFromVersion("2026.3.31"), [
-    "--dangerously-force-unsafe-install",
-  ]);
-  assert.deepEqual(resolveOpenClawInstallFlagsFromVersion("2026.3.22"), [
-    "--dangerously-force-unsafe-install",
-  ]);
-  assert.deepEqual(resolveOpenClawInstallFlagsFromVersion(undefined), [
-    "--force",
-    "--accept-capabilities",
-  ]);
-  assert.deepEqual(resolveOpenClawInstallFlagsFromVersion("garbage"), [
-    "--force",
-    "--accept-capabilities",
-  ]);
+test("resolveOpenClawInstallFlagsFromVersion always returns the modern flags (no legacy branch)", () => {
+  // There is no installable legacy branch: --dangerously-force-unsafe-install is
+  // a no-op everywhere and --accept-capabilities is rejected before 2026.8.1,
+  // so pre-2026.8 hosts are gated by isOpenClawHostSupportedForInstall instead.
+  for (const version of [
+    "2026.11.6",
+    "2026.10.9",
+    "2026.8.1",
+    "2026.4.24",
+    "2026.3.31",
+    "2026.3.22",
+    undefined,
+    "garbage",
+  ]) {
+    assert.deepEqual(resolveOpenClawInstallFlagsFromVersion(version), [
+      "--force",
+      "--accept-capabilities",
+    ]);
+  }
+});
+
+test("isOpenClawHostSupportedForInstall gates at OpenClaw 2026.8.1", () => {
+  // Measured on real binaries: --accept-capabilities is rejected through 7.35.
+  assert.equal(isOpenClawHostSupportedForInstall("2026.8.1"), true);
+  assert.equal(isOpenClawHostSupportedForInstall("2026.12.3"), true);
+  assert.equal(isOpenClawHostSupportedForInstall("2027.1.2"), true);
+  assert.equal(isOpenClawHostSupportedForInstall("2026.7.35"), false);
+  assert.equal(isOpenClawHostSupportedForInstall("2026.7.1"), false);
+  assert.equal(isOpenClawHostSupportedForInstall("2026.4.24"), false);
+  assert.equal(isOpenClawHostSupportedForInstall("2026.3.22"), false);
+  // An undetectable version must not block setup.
+  assert.equal(isOpenClawHostSupportedForInstall(undefined), true);
+  assert.equal(isOpenClawHostSupportedForInstall("garbage"), true);
 });
 
 test("buildPrivateClawSetupPlan uses modern install flags on OpenClaw 2026.10+ hosts", () => {
@@ -467,4 +474,37 @@ test("runPrivateClawSetup prints guidance and fails when openclaw is unavailable
 
   assert.match(logs.join("\n"), /Run these commands on the machine where OpenClaw is installed/i);
   assert.match(logs.join("\n"), /GitHub Releases/i);
+});
+
+test("runPrivateClawSetup refuses hosts older than 2026.8.1 before running any install step", async () => {
+  const logs: string[] = [];
+  const ranSteps: string[] = [];
+
+  await assert.rejects(
+    runPrivateClawSetup({
+      selection: {
+        groupMode: false,
+        ttlMs: 30 * 60 * 1000,
+        durationLabel: "30 分钟 / 30 minutes",
+      },
+      onLog: (line) => {
+        logs.push(line);
+      },
+      runStep: async (step) => {
+        ranSteps.push(step.display);
+      },
+      detectLocalOpenClawStatus: async () => ({
+        openClawAvailable: true,
+        privateClawCommandAvailable: false,
+        openClawVersion: "2026.4.24",
+      }),
+    }),
+    /too old/i,
+  );
+
+  // The upgrade hint names both the detected and the required version.
+  assert.match(logs.join("\n"), /2026\.4\.24/u);
+  assert.match(logs.join("\n"), /2026\.8\.1/u);
+  // And nothing was installed / updated / enabled.
+  assert.deepEqual(ranSteps, []);
 });

@@ -105,7 +105,7 @@ openclaw plugins install --force --accept-capabilities npm:@privateclaw/privatec
 openclaw plugins enable privateclaw
 ```
 
-安装旗标与源前缀取决于 OpenClaw 宿主版本。已在 OpenClaw `2026.4.24` 至 `2026.11.6` 上实测：非 ClawHub 源需要 `--force`，首次安装还需要 `--accept-capabilities`，而 `--dangerously-force-unsafe-install` 早已是弃用空操作（仅 2026.4 之前的宿主仍需旧旗标）。另外，OpenClaw `2026.11` 及以上版本默认把裸包名经 ClawHub 解析，可能拿到本插件的陈旧镜像——这些宿主务必加 `npm:` 前缀强制走 npm registry（实测 2026.4.24–2026.11.6 全部如此）。如果你手边已经有本地 package 目录（例如当前仓库 checkout，或者 `npx` 在本机下载出来的 package 目录），优先直接安装这个目录而不是打包 archive，因为 OpenClaw `2026.3.31` 的 archive 安装分支会把 unsafe-install override 丢掉：
+PrivateClaw 要求 OpenClaw `>=2026.8.1`。非 ClawHub 源需要 `--force`，首次安装还需要 `--accept-capabilities`。在真实二进制上实测：OpenClaw `2026.4.24` 至 `2026.7.35` 会把 `--accept-capabilities` 当作未知选项拒绝（即使 `--help` 里列了它），所以带能力声明的插件在这些宿主上无法通过任何方式安装；`openclaw privateclaw setup` 会直接拒绝这些宿主并给出升级提示，而不是去跑一次注定被 consent gate 拦下的安装。旧的 `--dangerously-force-unsafe-install` 在所有版本上都是弃用空操作，不再使用。另外，OpenClaw `2026.11` 及以上版本默认把裸包名经 ClawHub 解析，可能拿到本插件的陈旧镜像——这些宿主务必加 `npm:` 前缀强制走 npm registry（实测 2026.4.24–2026.11.6 全部如此）。如果你手边已经有本地 package 目录（例如当前仓库 checkout，或者 `npx` 在本机下载出来的 package 目录），优先直接安装这个目录而不是打包 archive，因为 OpenClaw `2026.3.31` 的 archive 安装分支会把 unsafe-install override 丢掉：
 
 ```bash
 openclaw plugins install --force --accept-capabilities ./packages/privateclaw-provider

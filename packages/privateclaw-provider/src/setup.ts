@@ -113,8 +113,18 @@ export interface RunPrivateClawSetupOptions {
 
 const PRIVATECLAW_PACKAGE_NAME = "@privateclaw/privateclaw";
 const PRIVATECLAW_PLUGIN_ID = "privateclaw";
-const OPENCLAW_UNSAFE_INSTALL_FLAG = "--dangerously-force-unsafe-install";
 const OPENCLAW_FORCE_INSTALL_FLAGS = ["--force", "--accept-capabilities"] as const;
+
+/**
+ * Lowest OpenClaw host that can install a capability-declaring plugin at all.
+ * Measured 2026-12-06 on real binaries: `--accept-capabilities` is rejected as
+ * an unrecognized option on 2026.4.24 .. 2026.7.35 (even where `--help` lists
+ * it), so the capability-consent gate blocks every install path (tarball,
+ * `npm:` spec, `--link`, and the ClawHub bare name). 2026.8.1 is the first
+ * host that accepts it. Keep this in sync with `openclaw.install.minHostVersion`
+ * and `openclaw.compat.pluginApi` in package.json.
+ */
+export const MIN_OPENCLAW_HOST_FOR_INSTALL = "2026.8.1";
 
 export function parseOpenClawHostVersion(output: string): string | undefined {
   const match = output.match(/OpenClaw\s+(\d{4}\.\d+\.\d+(?:-[\w.]+)?)/iu);
@@ -122,28 +132,42 @@ export function parseOpenClawHostVersion(output: string): string | undefined {
 }
 
 /**
- * OpenClaw 2026.10 removed `--dangerously-force-unsafe-install` (now a
- * deprecated no-op), gates non-ClawHub sources behind `--force`, and requires
- * `--accept-capabilities` on the first install. Older hosts keep the legacy
- * unsafe-install override, and an undetectable version falls back to it too.
+ * Install flags for a host that is new enough to install at all: non-ClawHub
+ * sources need `--force`, and the first install needs `--accept-capabilities`.
+ *
+ * There is deliberately no legacy branch any more. The old
+ * `--dangerously-force-unsafe-install` is a deprecated no-op on every host that
+ * still parses it, and on pre-2026.8.1 hosts `--accept-capabilities` is not
+ * recognized, so no flag combination installs a capability-declaring plugin
+ * there. Callers must gate those hosts with `isOpenClawHostSupportedForInstall`
+ * before building install steps; an undetectable version is treated as
+ * supported so a broken `--version` probe never blocks setup.
  */
 export function resolveOpenClawInstallFlagsFromVersion(
   version: string | undefined,
 ): string[] {
+  void version;
+  return [...OPENCLAW_FORCE_INSTALL_FLAGS];
+}
+
+/**
+ * Whether an OpenClaw host is new enough to install PrivateClaw. An
+ * undetectable version counts as supported (see
+ * `resolveOpenClawInstallFlagsFromVersion`).
+ */
+export function isOpenClawHostSupportedForInstall(
+  version: string | undefined,
+): boolean {
   if (!version) {
-    return [...OPENCLAW_FORCE_INSTALL_FLAGS];
+    return true;
   }
   const [year, month, ...rest] = version.split(".");
   const parsedYear = Number.parseInt(year ?? "", 10);
   const parsedMonth = Number.parseInt(month ?? "", 10);
   if (!Number.isFinite(parsedYear) || !Number.isFinite(parsedMonth) || rest.length === 0) {
-    return [...OPENCLAW_FORCE_INSTALL_FLAGS];
+    return true;
   }
-  // Verified empirically (2026-11-01): the unified flag surface
-  // (--force + --accept-capabilities, with --dangerously-force-unsafe-install
-  // already a deprecated no-op) exists at least since OpenClaw 2026.4.24.
-  const modern = parsedYear > 2026 || (parsedYear === 2026 && parsedMonth >= 4);
-  return modern ? [...OPENCLAW_FORCE_INSTALL_FLAGS] : [OPENCLAW_UNSAFE_INSTALL_FLAG];
+  return parsedYear > 2026 || (parsedYear === 2026 && parsedMonth >= 8);
 }
 
 /**
@@ -1263,6 +1287,25 @@ export async function runPrivateClawSetup(
       formatBilingualInline(
         "当前机器上还没有可用的 `openclaw` 命令，无法继续自动安装 PrivateClaw 插件。",
         "This machine does not have a working `openclaw` command yet, so the PrivateClaw plugin cannot be installed automatically.",
+      ),
+    );
+  }
+
+  // Hosts older than 2026.8.1 cannot install a capability-declaring plugin via
+  // any path (see MIN_OPENCLAW_HOST_FOR_INSTALL), so fail with an upgrade hint
+  // instead of running an install that the consent gate will reject.
+  if (!isOpenClawHostSupportedForInstall(status.openClawVersion)) {
+    const detected = status.openClawVersion ?? "unknown";
+    log(
+      formatBilingualInline(
+        `检测到的 OpenClaw 版本为 ${detected}，低于安装 PrivateClaw 所需的 ${MIN_OPENCLAW_HOST_FOR_INSTALL}。请先升级 OpenClaw（npm i -g openclaw@latest 或对应的官方升级方式），再重新运行安装。`,
+        `Detected OpenClaw ${detected}, which is below ${MIN_OPENCLAW_HOST_FOR_INSTALL}, the minimum that can install PrivateClaw. Upgrade OpenClaw first (npm i -g openclaw@latest or your usual upgrade path), then re-run setup.`,
+      ),
+    );
+    throw new Error(
+      formatBilingualInline(
+        `OpenClaw ${detected} 过旧，无法安装 PrivateClaw 插件（需要 >=${MIN_OPENCLAW_HOST_FOR_INSTALL}）。`,
+        `OpenClaw ${detected} is too old to install the PrivateClaw plugin (needs >=${MIN_OPENCLAW_HOST_FOR_INSTALL}).`,
       ),
     );
   }

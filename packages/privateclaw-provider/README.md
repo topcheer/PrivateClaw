@@ -63,7 +63,7 @@ The production default relay for this package is:
 https://relay.privateclaw.us
 ```
 
-Install flags depend on the OpenClaw host version. Verified on OpenClaw `2026.4.24` through `2026.11.6`: non-ClawHub sources need `--force`, the first install also needs `--accept-capabilities`, and `--dangerously-force-unsafe-install` is already a deprecated no-op there (only pre-2026.4 hosts keep it). The official install path is the ClawHub registry (also what bare `openclaw plugins install @privateclaw/privateclaw` resolves to on current hosts):
+PrivateClaw requires OpenClaw `>=2026.8.1`. Non-ClawHub sources need `--force`, and the first install also needs `--accept-capabilities`. Measured on real binaries, `--accept-capabilities` is rejected as an unrecognized option on `2026.4.24` through `2026.7.35` (even where `--help` lists it), so the plugin cannot be installed there by any path; `openclaw privateclaw setup` refuses those hosts with an upgrade hint. `--dangerously-force-unsafe-install` is a deprecated no-op everywhere and is no longer used. The official install path is the ClawHub registry (also what bare `openclaw plugins install @privateclaw/privateclaw` resolves to on current hosts):
 
 ```bash
 openclaw plugins install clawhub:@privateclaw/privateclaw --accept-capabilities

@@ -9,10 +9,12 @@
  *   carries inbound event metadata into reply dispatch. The legacy
  *   `runtime.reply.finalizeInboundContext` is marked `@deprecated` on these
  *   hosts (the marker appeared in 2026.7.1).
- * - 2026.4.24 .. 2026.5.7 only expose `runtime.reply.finalizeInboundContext`,
- *   which is NOT deprecated there. Those hosts are still inside the declared
- *   `minHostVersion >= 2026.4.24` window, so they keep working via the legacy
- *   path.
+ * - Hosts before 2026.6.1 (e.g. 2026.4.24 .. 2026.5.7) only expose
+ *   `runtime.reply.finalizeInboundContext`, which is NOT deprecated there, so
+ *   they take the legacy path. The installable floor is >=2026.8.1 (see
+ *   MIN_OPENCLAW_HOST_FOR_INSTALL in setup.ts): those hosts can no longer install
+ *   this plugin fresh, so this branch only matters for hosts that already had
+ *   the plugin before the capability-consent gate existed.
  *
  * The modern path is resolved by a runtime dynamic import (never a static
  * `openclaw` import, which would break plugin loading on hosts that lack the
@@ -108,7 +110,7 @@ let cachedChannelInboundBuilder:
  * Resolve `buildChannelInboundEventContext` from the host that is running this
  * plugin. The peer `openclaw` package is resolved from the plugin's own
  * location, so this always targets the host that loaded us. Returns `null` on
- * hosts that do not export the SDK subpath (2026.4.24 .. 2026.5.7) or when the
+ * hosts that do not export the SDK subpath (before 2026.6.1) or when the
  * export is missing; the caller then uses the legacy path.
  */
 export async function resolveChannelInboundEventContextBuilder(): Promise<BuildChannelInboundEventContextCompat | null> {

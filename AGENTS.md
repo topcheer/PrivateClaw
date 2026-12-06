@@ -67,8 +67,10 @@ skills/  docs/  social-local/                                   plugin-setup ski
   package ships `src/`, `index.ts`, `tsconfig.json`, and `openclaw.plugin.json` —
   keep all of them publishable.
 - Plugin compatibility is declared in `packages/privateclaw-provider/package.json`
-  (`openclaw` field: `pluginApi >=2026.4.24`, `minHostVersion >=2026.3.23`).
+  (`openclaw` field: `pluginApi >=2026.8.1`, `minHostVersion >=2026.8.1`).
   Update these deliberately; they gate which OpenClaw hosts can load the plugin.
+  `minHostVersion` must stay in sync with `MIN_OPENCLAW_HOST_FOR_INSTALL` in
+  `src/setup.ts` (2026.8.1 is the first host that accepts `--accept-capabilities`).
 - Deployment: relay via `railway.toml` / `Dockerfile.multiarch(.redis)` /
   `compose.yaml` (`npm run docker:relay`); production relay default is
   `https://relay.privateclaw.us` (see `relay-defaults.ts`).

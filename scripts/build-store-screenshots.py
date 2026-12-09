@@ -385,11 +385,33 @@ def capture_ios(raw_dir: Path, locales: list[str], scenarios: list[tuple[str, st
         status_bar(devices[name], clear=True)
 
 
+def _find_stale_instances(binary: Path) -> list[str]:
+    """PIDs (as strings) of processes whose command line contains the binary path. Read-only: never kills."""
+    result = subprocess.run(["pgrep", "-f", str(binary)], capture_output=True, text=True)
+    return [pid for pid in result.stdout.split() if pid.isdigit()]
+
+
+def _refuse_if_stale_instances(binary: Path) -> None:
+    """Fail loudly when an instance is already running instead of killing it.
+
+    Cleanup must never kill by port or command-line pattern: a pattern kill on a
+    shared machine can take out unrelated listeners. This script only terminates
+    the process it started itself, via its Popen handle.
+    """
+    stale = _find_stale_instances(binary)
+    if stale:
+        sys.exit(
+            f"{MACOS_APP_NAME} is already running (pid {', '.join(stale)}) and was not started by "
+            "this script. Close it first; this script does not kill processes it did not start."
+        )
+
+
 def capture_macos(raw_dir: Path, locales: list[str], scenarios: list[tuple[str, str]]) -> None:
     app = APP_DIR / "build" / "macos" / "Build" / "Products" / "Debug" / f"{MACOS_APP_NAME}.app"
     binary = app / "Contents" / "MacOS" / MACOS_APP_NAME
     if not binary.exists():
         sys.exit(f"Missing {binary}. Run `flutter build macos --debug` first.")
+    _refuse_if_stale_instances(binary)
     width, height = MACOS_WINDOW_SIZE
     origin = (80, 80)
     frontmost = (
@@ -406,7 +428,9 @@ def capture_macos(raw_dir: Path, locales: list[str], scenarios: list[tuple[str, 
     )
     for locale in locales:
         for scenario, file_name in scenarios:
-            subprocess.run(["pkill", "-f", str(binary)], capture_output=True)
+            # No pattern kill here: the previous iteration is terminated by its own
+            # Popen handle in the finally block below, and an instance from another
+            # run was already rejected before the loop (_refuse_if_stale_instances).
             time.sleep(0.8)
             env = dict(os.environ, PRIVATECLAW_SCREENSHOT_SCENARIO=scenario, PRIVATECLAW_SCREENSHOT_LOCALE=locale)
             process = subprocess.Popen([str(binary)], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

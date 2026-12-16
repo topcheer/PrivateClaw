@@ -12,11 +12,12 @@ Key facts:
 - Default public relay: https://relay.privateclaw.us (can be self-hosted)
 
 Localized pages:
-- 简体中文: https://privateclaw.us/zh-CN/ (web chat: https://privateclaw.us/zh-CN/chat/ , privacy: https://privateclaw.us/zh-CN/privacy/ , terms: https://privateclaw.us/zh-CN/terms/ )
-- 繁體中文: https://privateclaw.us/zh-Hant/ (web chat: https://privateclaw.us/zh-Hant/chat/ , privacy: https://privateclaw.us/zh-Hant/privacy/ , terms: https://privateclaw.us/zh-Hant/terms/ )
+- 简体中文: https://privateclaw.us/zh-CN/ (web chat: https://privateclaw.us/zh-CN/chat/ , privacy: https://privateclaw.us/zh-CN/privacy/ , terms: https://privateclaw.us/zh-CN/terms/ , support: https://privateclaw.us/zh-CN/support/ )
+- 繁體中文: https://privateclaw.us/zh-Hant/ (web chat: https://privateclaw.us/zh-Hant/chat/ , privacy: https://privateclaw.us/zh-Hant/privacy/ , terms: https://privateclaw.us/zh-Hant/terms/ , support: https://privateclaw.us/zh-Hant/support/ )
 
 Further reading:
 - [README](https://github.com/topcheer/PrivateClaw#readme): install, setup and architecture
 - [Provider README](https://github.com/topcheer/PrivateClaw/tree/main/packages/privateclaw-provider): CLI and bridge modes
 - [Relay README](https://github.com/topcheer/PrivateClaw/tree/main/services/relay-server): self-hosting the relay
 - [Privacy](https://privateclaw.us/privacy/): what data may be handled
+- [Support](https://privateclaw.us/support/): help, bug reports, and connection troubleshooting

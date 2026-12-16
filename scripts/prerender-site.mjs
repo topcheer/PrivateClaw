@@ -316,6 +316,7 @@ const PAGES = [
   ["chat/", "chat/index.html", "chat"],
   ["privacy/", "privacy/index.html", "privacy"],
   ["terms/", "terms/index.html", "terms"],
+  ["support/", "support/index.html", "support"],
 ];
 
 function renderBody(html, locale, kind) {
@@ -350,6 +351,9 @@ function headCopy(locale, kind) {
   const bundle = BUNDLES[locale];
   if (kind === "site" || kind === "chat") {
     return { title: text(bundle, `${kind}.documentTitle`), description: text(bundle, `${kind}.metaDescription`) };
+  }
+  if (kind === "support") {
+    return { title: text(bundle, "support.documentTitle"), description: text(bundle, "support.metaDescription") };
   }
   const policy = POLICY_BUNDLES[locale][kind];
   const summary = policy.body.length > 155 ? `${policy.body.slice(0, 152).trimEnd()}...` : policy.body;

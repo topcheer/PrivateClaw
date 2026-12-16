@@ -120,4 +120,34 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://privateclaw.us/zh-Hant/terms/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://privateclaw.us/terms/" />
   </url>
+  <url>
+    <loc>https://privateclaw.us/support/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://privateclaw.us/support/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://privateclaw.us/zh-CN/support/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://privateclaw.us/zh-Hant/support/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://privateclaw.us/support/" />
+  </url>
+  <url>
+    <loc>https://privateclaw.us/zh-CN/support/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://privateclaw.us/support/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://privateclaw.us/zh-CN/support/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://privateclaw.us/zh-Hant/support/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://privateclaw.us/support/" />
+  </url>
+  <url>
+    <loc>https://privateclaw.us/zh-Hant/support/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://privateclaw.us/support/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://privateclaw.us/zh-CN/support/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://privateclaw.us/zh-Hant/support/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://privateclaw.us/support/" />
+  </url>
 </urlset>

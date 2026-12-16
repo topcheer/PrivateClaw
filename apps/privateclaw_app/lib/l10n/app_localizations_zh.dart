@@ -142,6 +142,20 @@ class AppLocalizationsZh extends AppLocalizations {
   String get connectErrorSessionNotFound => '这个房间已不存在。请向房主要一个新邀请。';
 
   @override
+  String get connectErrorHostOffline => '房间所在的电脑不在线。请让房主启动 OpenClaw 后再试。';
+
+  @override
+  String get connectErrorSessionInUse => '这个房间已在另一个 App 中打开。请先在那里关闭后再试。';
+
+  @override
+  String connectErrorAttachTimeout(String relay) {
+    return '$relay 未及时确认房间。请稍后重试。';
+  }
+
+  @override
+  String get connectErrorHandshakeTimeout => '房主没有响应。请让房主确认 OpenClaw 正在运行后再试。';
+
+  @override
   String get connectErrorInvalidKey => '邀请密钥与这个房间不匹配。请向房主要一个新邀请。';
 
   @override
@@ -555,6 +569,20 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get connectErrorSessionNotFound => '這個房間已不存在。請向房主要一個新邀請。';
+
+  @override
+  String get connectErrorHostOffline => '房間所在的電腦不在線上。請讓房主啟動 OpenClaw 後再試。';
+
+  @override
+  String get connectErrorSessionInUse => '這個房間已在另一個 App 中開啟。請先在那裡關閉後再試。';
+
+  @override
+  String connectErrorAttachTimeout(String relay) {
+    return '$relay 未及時確認房間。請稍後重試。';
+  }
+
+  @override
+  String get connectErrorHandshakeTimeout => '房主沒有回應。請讓房主確認 OpenClaw 正在執行後再試。';
 
   @override
   String get connectErrorInvalidKey => '邀請金鑰與這個房間不符。請向房主要一個新邀請。';

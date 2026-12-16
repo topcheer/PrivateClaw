@@ -1501,10 +1501,11 @@ class _PrivateClawHomePageState extends State<PrivateClawHomePage>
       case PrivateClawSessionNotice.relayAttached:
         return l10n.relayHandshake;
       case PrivateClawSessionNotice.connectionError:
-        return _humanizeConnectError(
-          l10n,
-          details.isEmpty ? 'unknown_error' : details,
-        );
+        return _humanizeRelayReasonCode(l10n, event.reasonCode) ??
+            _humanizeConnectError(
+              l10n,
+              details.isEmpty ? 'unknown_error' : details,
+            );
       case PrivateClawSessionNotice.sessionClosed:
         if (details.isEmpty) {
           return l10n.relaySessionClosed;
@@ -1512,7 +1513,8 @@ class _PrivateClawHomePageState extends State<PrivateClawHomePage>
         return _humanizeRelayReason(l10n, details) ??
             l10n.relaySessionClosedWithReason(details);
       case PrivateClawSessionNotice.relayError:
-        return _humanizeRelayReason(l10n, details) ??
+        return _humanizeRelayReasonCode(l10n, event.reasonCode) ??
+            _humanizeRelayReason(l10n, details) ??
             l10n.relayError(details.isEmpty ? 'unknown_error' : details);
       case PrivateClawSessionNotice.unknownRelayEvent:
         return l10n.relayUnknownEvent(
@@ -4250,6 +4252,23 @@ class _PrivateClawHomePageState extends State<PrivateClawHomePage>
     }
     final String trimmed = raw.length > 120 ? '${raw.substring(0, 120)}…' : raw;
     return l10n.connectFailed(trimmed);
+  }
+
+  /// Join-ending reason codes the session client reports by code rather than
+  /// by relay text (attach/handshake deadlines, host offline, room in use),
+  /// or null when the code is unknown.
+  String? _humanizeRelayReasonCode(AppLocalizations l10n, String? code) {
+    switch (code) {
+      case 'provider_not_ready':
+        return l10n.connectErrorHostOffline;
+      case 'session_in_use':
+        return l10n.connectErrorSessionInUse;
+      case 'attach_timeout':
+        return l10n.connectErrorAttachTimeout(_relayHostFor(_invite));
+      case 'handshake_timeout':
+        return l10n.connectErrorHandshakeTimeout;
+    }
+    return null;
   }
 
   /// Known relay reason codes, or null when the code is unknown.

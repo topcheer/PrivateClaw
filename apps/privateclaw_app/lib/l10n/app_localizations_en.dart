@@ -149,6 +149,23 @@ class AppLocalizationsEn extends AppLocalizations {
       'This room doesn\'t exist anymore. Ask the host for a new invite.';
 
   @override
+  String get connectErrorHostOffline =>
+      'The room\'s host computer is offline. Ask the room owner to start OpenClaw, then try again.';
+
+  @override
+  String get connectErrorSessionInUse =>
+      'This room is already open in another app. Close it there, then try again.';
+
+  @override
+  String connectErrorAttachTimeout(String relay) {
+    return '$relay did not confirm the room in time. Try again in a moment.';
+  }
+
+  @override
+  String get connectErrorHandshakeTimeout =>
+      'The room host did not answer. Ask the room owner to check that OpenClaw is running, then try again.';
+
+  @override
   String get connectErrorInvalidKey =>
       'The invite key doesn\'t match this room. Ask the host for a new invite.';
 

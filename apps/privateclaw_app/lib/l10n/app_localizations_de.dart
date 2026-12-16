@@ -150,6 +150,23 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diesen Raum gibt es nicht mehr. Bitte den Host um eine neue Einladung.';
 
   @override
+  String get connectErrorHostOffline =>
+      'Der Host-Rechner dieses Raums ist offline. Bitte den Host, OpenClaw zu starten, und versuche es dann erneut.';
+
+  @override
+  String get connectErrorSessionInUse =>
+      'Dieser Raum ist bereits in einer anderen App geöffnet. Schließe ihn dort und versuche es erneut.';
+
+  @override
+  String connectErrorAttachTimeout(String relay) {
+    return '$relay hat den Raum nicht rechtzeitig bestätigt. Versuche es gleich noch einmal.';
+  }
+
+  @override
+  String get connectErrorHandshakeTimeout =>
+      'Der Host des Raums hat nicht geantwortet. Bitte den Host zu prüfen, ob OpenClaw läuft, und versuche es dann erneut.';
+
+  @override
   String get connectErrorInvalidKey =>
       'Der Einladungsschlüssel passt nicht zu diesem Raum. Bitte den Host um eine neue Einladung.';
 

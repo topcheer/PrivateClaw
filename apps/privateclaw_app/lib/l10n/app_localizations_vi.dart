@@ -149,6 +149,23 @@ class AppLocalizationsVi extends AppLocalizations {
       'Phòng này không còn tồn tại. Hãy nhờ người tạo phòng cấp lời mời mới.';
 
   @override
+  String get connectErrorHostOffline =>
+      'Máy chủ của phòng này đang ngoại tuyến. Hãy nhờ người tạo phòng khởi động OpenClaw rồi thử lại.';
+
+  @override
+  String get connectErrorSessionInUse =>
+      'Phòng này đang mở trong một ứng dụng khác. Hãy đóng ở đó rồi thử lại.';
+
+  @override
+  String connectErrorAttachTimeout(String relay) {
+    return '$relay không xác nhận phòng kịp thời. Hãy thử lại sau ít phút.';
+  }
+
+  @override
+  String get connectErrorHandshakeTimeout =>
+      'Người tạo phòng không phản hồi. Hãy nhờ họ kiểm tra OpenClaw đang chạy rồi thử lại.';
+
+  @override
   String get connectErrorInvalidKey =>
       'Khóa lời mời không khớp với phòng này. Hãy nhờ người tạo phòng cấp lời mời mới.';
 

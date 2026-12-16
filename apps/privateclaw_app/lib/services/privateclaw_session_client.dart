@@ -15,12 +15,32 @@ import '../models/privateclaw_slash_command.dart';
 import 'privateclaw_crypto.dart';
 
 const Duration _connectTimeout = Duration(seconds: 15);
+
+/// How long the relay gets to confirm `relay:attached` once the socket is
+/// open. The connect timeout only covers the socket handshake, so without
+/// this a relay or proxy that accepts the WebSocket but never answers would
+/// leave the join screen spinning forever.
+const Duration _attachTimeout = Duration(seconds: 15);
+
+/// How long the room host gets to answer the encrypted hello. The relay only
+/// checks that the host's socket is alive; a sleeping host computer never
+/// answers, and a first-time join must not wait on it indefinitely.
+const Duration _welcomeTimeout = Duration(seconds: 30);
 const Duration _pingInterval = Duration(seconds: 20);
 const Duration _initialReconnectDelay = Duration(seconds: 1);
 const Duration _maxReconnectDelay = Duration(seconds: 30);
 const Set<String> _terminalRelayErrorCodes = <String>{
   'unknown_session',
   'session_expired',
+};
+
+/// Relay errors that mean a join cannot succeed right now: the host computer
+/// is offline, or the room is open in another app. A first-time join stops
+/// with a message the user can act on instead of reconnecting forever; a live
+/// session that drops keeps reconnecting as before.
+const Set<String> _joinBlockingRelayErrorCodes = <String>{
+  'provider_not_ready',
+  'session_in_use',
 };
 
 enum PrivateClawSessionStatus {
@@ -83,11 +103,19 @@ class PrivateClawSessionClient {
     this.invite, {
     required PrivateClawIdentity identity,
     this.pushTokenProvider,
+    this.attachTimeout = _attachTimeout,
+    this.welcomeTimeout = _welcomeTimeout,
   }) : _identity = identity;
 
   PrivateClawInvite invite;
   PrivateClawIdentity _identity;
   final PrivateClawPushTokenProvider? pushTokenProvider;
+
+  /// Deadline for `relay:attached` after the socket opens; see [_attachTimeout].
+  final Duration attachTimeout;
+
+  /// Deadline for the host's `server_welcome` after `relay:attached`.
+  final Duration welcomeTimeout;
   final StreamController<PrivateClawSessionEvent> _eventsController =
       StreamController<PrivateClawSessionEvent>.broadcast();
 
@@ -97,6 +125,15 @@ class PrivateClawSessionClient {
   StreamSubscription<dynamic>? _subscription;
   PrivateClawCrypto? _crypto;
   Timer? _reconnectTimer;
+  Timer? _attachTimer;
+  Timer? _welcomeTimer;
+
+  /// Whether this client ever reached a live session. Decides whether a
+  /// failed attach ends the join or falls back to the reconnect loop.
+  bool _sawWelcome = false;
+
+  /// Whether the current socket received the host's welcome; reset per socket.
+  bool _welcomeSeenOnSocket = false;
   bool _disposed = false;
   bool _sawTerminalClose = false;
   bool _hasEstablishedSession = false;
@@ -133,6 +170,8 @@ class PrivateClawSessionClient {
     await _subscription?.cancel();
     _subscription = null;
     _channel = null;
+    _cancelDeadlineTimers();
+    _welcomeSeenOnSocket = false;
 
     _emitEvent(
       PrivateClawSessionEvent(
@@ -159,6 +198,19 @@ class PrivateClawSessionClient {
       },
       cancelOnError: false,
     );
+
+    // The connect timeout above only covers the socket handshake. Once the
+    // socket is open, bound the wait for the relay's confirmation separately
+    // so a relay that accepts the connection but stays silent cannot keep the
+    // join screen spinning indefinitely.
+    unawaited(
+      channel.ready.then(
+        (void _) => _startAttachTimer(generation),
+        onError: (Object error, StackTrace stackTrace) {
+          // The stream listener already surfaces connection failures.
+        },
+      ),
+    );
   }
 
   void _handleSocketError(Object error, int generation) {
@@ -172,6 +224,7 @@ class PrivateClawSessionClient {
       return;
     }
 
+    _cancelDeadlineTimers();
     _emitEvent(
       PrivateClawSessionEvent(
         notice: PrivateClawSessionNotice.connectionError,
@@ -189,6 +242,7 @@ class PrivateClawSessionClient {
       return;
     }
 
+    _cancelDeadlineTimers();
     _channel = null;
     _scheduleReconnect();
   }
@@ -218,6 +272,110 @@ class PrivateClawSessionClient {
     _reconnectDelay = Duration(milliseconds: nextDelayMs);
   }
 
+  void _cancelDeadlineTimers() {
+    _attachTimer?.cancel();
+    _attachTimer = null;
+    _welcomeTimer?.cancel();
+    _welcomeTimer = null;
+  }
+
+  void _startAttachTimer(int generation) {
+    if (_disposed || generation != _connectionGeneration) {
+      return;
+    }
+    _attachTimer?.cancel();
+    _attachTimer = Timer(attachTimeout, () {
+      _attachTimer = null;
+      _handleAttachTimeout(generation);
+    });
+  }
+
+  void _startWelcomeTimer(int generation) {
+    if (_disposed || generation != _connectionGeneration) {
+      return;
+    }
+    _attachTimer?.cancel();
+    _attachTimer = null;
+    _welcomeTimer?.cancel();
+    _welcomeTimer = Timer(welcomeTimeout, () {
+      _welcomeTimer = null;
+      _handleWelcomeTimeout(generation);
+    });
+  }
+
+  void _handleAttachTimeout(int generation) {
+    if (_disposed ||
+        _sawTerminalClose ||
+        generation != _connectionGeneration ||
+        _eventsController.isClosed) {
+      return;
+    }
+    _failBeforeWelcome(
+      generation,
+      reasonCode: 'attach_timeout',
+      message:
+          'The relay accepted the connection but never confirmed the room.',
+    );
+  }
+
+  void _handleWelcomeTimeout(int generation) {
+    if (_disposed ||
+        _sawTerminalClose ||
+        _welcomeSeenOnSocket ||
+        generation != _connectionGeneration ||
+        _eventsController.isClosed) {
+      return;
+    }
+    _failBeforeWelcome(
+      generation,
+      reasonCode: 'handshake_timeout',
+      message: 'The room host did not finish the encrypted handshake.',
+    );
+  }
+
+  /// Ends a connection that never reached the host. A first-time join stops
+  /// for good with a reason the UI can explain; a live session that is being
+  /// re-established drops the silent socket and reconnects as usual.
+  void _failBeforeWelcome(
+    int generation, {
+    required String reasonCode,
+    required String message,
+  }) {
+    _cancelDeadlineTimers();
+    final bool liveSession = _sawWelcome;
+    if (!liveSession) {
+      _sawTerminalClose = true;
+      _hasEstablishedSession = false;
+    }
+    unawaited(() async {
+      await _closeSocketQuietly();
+      if (liveSession) {
+        _scheduleReconnect();
+        return;
+      }
+      _emitEvent(
+        PrivateClawSessionEvent(
+          notice: PrivateClawSessionNotice.connectionError,
+          details: message,
+          reasonCode: reasonCode,
+          connectionStatus: PrivateClawSessionStatus.error,
+        ),
+      );
+    }());
+  }
+
+  Future<void> _closeSocketQuietly() async {
+    await _subscription?.cancel();
+    _subscription = null;
+    final IOWebSocketChannel? channel = _channel;
+    _channel = null;
+    try {
+      await channel?.sink.close(status.normalClosure);
+    } catch (_) {
+      // The socket may already be closing; nothing is left to shut down.
+    }
+  }
+
   Future<void> _handleRawMessage(dynamic rawMessage, int generation) async {
     if (_disposed ||
         generation != _connectionGeneration ||
@@ -238,6 +396,7 @@ class PrivateClawSessionClient {
         }
         _hasEstablishedSession = true;
         _reconnectDelay = _initialReconnectDelay;
+        _startWelcomeTimer(generation);
         _emitEvent(
           PrivateClawSessionEvent(
             notice: PrivateClawSessionNotice.relayAttached,
@@ -276,7 +435,14 @@ class PrivateClawSessionClient {
         final bool isTerminalRelayError = _terminalRelayErrorCodes.contains(
           errorCode,
         );
-        if (isTerminalRelayError) {
+        // A host that is offline, or a room open in another app, ends a
+        // first-time join with a message the user can act on. A live session
+        // that drops keeps reconnecting as before.
+        final bool endsJoin =
+            isTerminalRelayError ||
+            (!_sawWelcome && _joinBlockingRelayErrorCodes.contains(errorCode));
+        _cancelDeadlineTimers();
+        if (endsJoin) {
           _sawTerminalClose = true;
           _hasEstablishedSession = false;
         }
@@ -321,6 +487,9 @@ class PrivateClawSessionClient {
     _logReceivedPayload(payload);
     switch (kind) {
       case 'server_welcome':
+        _sawWelcome = true;
+        _welcomeSeenOnSocket = true;
+        _cancelDeadlineTimers();
         _emitEvent(
           PrivateClawSessionEvent(
             notice: PrivateClawSessionNotice.welcome,
@@ -678,6 +847,7 @@ class PrivateClawSessionClient {
 
     _reconnectTimer?.cancel();
     _reconnectTimer = null;
+    _cancelDeadlineTimers();
 
     if (notifyRemote) {
       try {

@@ -150,6 +150,23 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce salon n\'existe plus. Demandez une nouvelle invitation à l\'hôte.';
 
   @override
+  String get connectErrorHostOffline =>
+      'L\'ordinateur hôte de ce salon est hors ligne. Demandez à l\'hôte de démarrer OpenClaw, puis réessayez.';
+
+  @override
+  String get connectErrorSessionInUse =>
+      'Ce salon est déjà ouvert dans une autre app. Fermez-le là-bas, puis réessayez.';
+
+  @override
+  String connectErrorAttachTimeout(String relay) {
+    return '$relay n\'a pas confirmé le salon à temps. Réessayez dans un moment.';
+  }
+
+  @override
+  String get connectErrorHandshakeTimeout =>
+      'L\'hôte du salon n\'a pas répondu. Demandez à l\'hôte de vérifier qu\'OpenClaw est en cours d\'exécution, puis réessayez.';
+
+  @override
   String get connectErrorInvalidKey =>
       'La clé de l\'invitation ne correspond pas à ce salon. Demandez-en une nouvelle à l\'hôte.';
 

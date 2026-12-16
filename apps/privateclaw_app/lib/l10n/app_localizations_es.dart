@@ -150,6 +150,23 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta sala ya no existe. Pide al anfitrión una nueva invitación.';
 
   @override
+  String get connectErrorHostOffline =>
+      'El ordenador que aloja esta sala está desconectado. Pide al anfitrión que inicie OpenClaw y vuelve a intentarlo.';
+
+  @override
+  String get connectErrorSessionInUse =>
+      'Esta sala ya está abierta en otra app. Ciérrala allí y vuelve a intentarlo.';
+
+  @override
+  String connectErrorAttachTimeout(String relay) {
+    return '$relay no confirmó la sala a tiempo. Vuelve a intentarlo en un momento.';
+  }
+
+  @override
+  String get connectErrorHandshakeTimeout =>
+      'El anfitrión de la sala no respondió. Pide al anfitrión que compruebe que OpenClaw está en ejecución y vuelve a intentarlo.';
+
+  @override
   String get connectErrorInvalidKey =>
       'La clave de la invitación no corresponde a esta sala. Pide al anfitrión una nueva.';
 

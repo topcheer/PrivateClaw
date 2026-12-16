@@ -149,6 +149,23 @@ class AppLocalizationsId extends AppLocalizations {
       'Ruang ini sudah tidak ada. Minta undangan baru ke pembuat ruang.';
 
   @override
+  String get connectErrorHostOffline =>
+      'Komputer host ruang ini sedang offline. Minta pembuat ruang untuk menjalankan OpenClaw, lalu coba lagi.';
+
+  @override
+  String get connectErrorSessionInUse =>
+      'Ruang ini sudah terbuka di aplikasi lain. Tutup di sana, lalu coba lagi.';
+
+  @override
+  String connectErrorAttachTimeout(String relay) {
+    return '$relay tidak mengonfirmasi ruang tepat waktu. Coba lagi sebentar lagi.';
+  }
+
+  @override
+  String get connectErrorHandshakeTimeout =>
+      'Host ruang tidak merespons. Minta pembuat ruang memastikan OpenClaw sedang berjalan, lalu coba lagi.';
+
+  @override
   String get connectErrorInvalidKey =>
       'Kunci undangan tidak cocok dengan ruang ini. Minta undangan baru ke pembuat ruang.';
 

@@ -148,6 +148,23 @@ class AppLocalizationsAr extends AppLocalizations {
       'هذه الغرفة لم تعد موجودة. اطلب من المضيف دعوة جديدة.';
 
   @override
+  String get connectErrorHostOffline =>
+      'الكمبيوتر المضيف لهذه الغرفة غير متصل. اطلب من المضيف تشغيل OpenClaw ثم حاول مرة أخرى.';
+
+  @override
+  String get connectErrorSessionInUse =>
+      'هذه الغرفة مفتوحة بالفعل في تطبيق آخر. أغلقها هناك ثم حاول مرة أخرى.';
+
+  @override
+  String connectErrorAttachTimeout(String relay) {
+    return 'لم يؤكد $relay الغرفة في الوقت المحدد. حاول مرة أخرى بعد قليل.';
+  }
+
+  @override
+  String get connectErrorHandshakeTimeout =>
+      'لم يرد مضيف الغرفة. اطلب من المضيف التأكد من تشغيل OpenClaw ثم حاول مرة أخرى.';
+
+  @override
   String get connectErrorInvalidKey =>
       'مفتاح الدعوة لا يطابق هذه الغرفة. اطلب من المضيف دعوة جديدة.';
 

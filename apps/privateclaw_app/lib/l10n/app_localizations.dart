@@ -358,6 +358,30 @@ abstract class AppLocalizations {
   /// **'This room doesn\'t exist anymore. Ask the host for a new invite.'**
   String get connectErrorSessionNotFound;
 
+  /// Human-readable join error: the room host computer is offline (relay code provider_not_ready).
+  ///
+  /// In en, this message translates to:
+  /// **'The room\'s host computer is offline. Ask the room owner to start OpenClaw, then try again.'**
+  String get connectErrorHostOffline;
+
+  /// Human-readable join error: the room is open in another app (relay code session_in_use).
+  ///
+  /// In en, this message translates to:
+  /// **'This room is already open in another app. Close it there, then try again.'**
+  String get connectErrorSessionInUse;
+
+  /// Human-readable join error: the relay accepted the socket but never confirmed the room.
+  ///
+  /// In en, this message translates to:
+  /// **'{relay} did not confirm the room in time. Try again in a moment.'**
+  String connectErrorAttachTimeout(String relay);
+
+  /// Human-readable join error: the relay attached the app but the host never answered.
+  ///
+  /// In en, this message translates to:
+  /// **'The room host did not answer. Ask the room owner to check that OpenClaw is running, then try again.'**
+  String get connectErrorHandshakeTimeout;
+
   /// Human-readable relay error: invalid session key.
   ///
   /// In en, this message translates to:

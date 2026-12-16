@@ -641,6 +641,103 @@ void main() {
   });
 
   testWidgets(
+    'join-ending deadlines and a host-offline relay leave the progress UI '
+    'with an actionable message and Join available again',
+    (WidgetTester tester) async {
+      final _ScriptedSessionClient client = _ScriptedSessionClient(
+        _invite(),
+        identity: _JoinHarness._identity,
+      );
+      final _JoinHarness harness = _JoinHarness(client);
+      addTearDown(harness.restore);
+
+      await tester.pumpWidget(
+        const PrivateClawApp(
+          skipNotificationsInDebug: true,
+          screenshotConfig: StoreScreenshotConfig(localeOverride: Locale('en')),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(const ValueKey<String>('invite-input-field')),
+        encodePrivateClawInviteUri(_invite()),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(
+        find.byKey(const ValueKey<String>('session-connect-progress')),
+        findsOneWidget,
+      );
+
+      // Host computer offline: the relay's technical wording is replaced by
+      // something the user can act on, and the spinner is gone.
+      client.emit(
+        const PrivateClawSessionEvent(
+          notice: PrivateClawSessionNotice.relayError,
+          details: 'Provider connection is not registered with the relay yet.',
+          reasonCode: 'provider_not_ready',
+          connectionStatus: PrivateClawSessionStatus.error,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.text(
+          "The room's host computer is offline. Ask the room owner to start "
+          'OpenClaw, then try again.',
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining('not registered with the relay'),
+        findsNothing,
+      );
+      expect(
+        find.byKey(const ValueKey<String>('session-connect-progress')),
+        findsNothing,
+      );
+      final FilledButton joinButton = tester.widget<FilledButton>(
+        find.byKey(const ValueKey<String>('connect-session-button')),
+      );
+      expect(joinButton.onPressed, isNotNull);
+
+      client.emit(
+        const PrivateClawSessionEvent(
+          notice: PrivateClawSessionNotice.connectionError,
+          details:
+              'The relay accepted the connection but never confirmed the room.',
+          reasonCode: 'attach_timeout',
+          connectionStatus: PrivateClawSessionStatus.error,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.text(
+          'relay.privateclaw.us did not confirm the room in time. Try again '
+          'in a moment.',
+        ),
+        findsOneWidget,
+      );
+
+      client.emit(
+        const PrivateClawSessionEvent(
+          notice: PrivateClawSessionNotice.connectionError,
+          details: 'The room host did not finish the encrypted handshake.',
+          reasonCode: 'handshake_timeout',
+          connectionStatus: PrivateClawSessionStatus.error,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.text(
+          'The room host did not answer. Ask the room owner to check that '
+          'OpenClaw is running, then try again.',
+        ),
+        findsOneWidget,
+      );
+    },
+  );
+
+  testWidgets(
     'on phones the session handle opens a sectioned sheet with a Renew action',
     (WidgetTester tester) async {
       // 390x844 logical: below the 600px breakpoint that keeps the overlay.

@@ -144,6 +144,23 @@ class AppLocalizationsKo extends AppLocalizations {
       '이 방은 더 이상 존재하지 않습니다. 호스트에게 새 초대를 요청하세요.';
 
   @override
+  String get connectErrorHostOffline =>
+      '이 방의 호스트 컴퓨터가 오프라인입니다. 호스트에게 OpenClaw를 시작해 달라고 요청한 뒤 다시 시도하세요.';
+
+  @override
+  String get connectErrorSessionInUse =>
+      '이 방은 이미 다른 앱에서 열려 있습니다. 그곳에서 닫은 뒤 다시 시도하세요.';
+
+  @override
+  String connectErrorAttachTimeout(String relay) {
+    return '$relay가 제시간에 방을 확인하지 못했습니다. 잠시 후 다시 시도하세요.';
+  }
+
+  @override
+  String get connectErrorHandshakeTimeout =>
+      '방의 호스트가 응답하지 않습니다. 호스트에게 OpenClaw가 실행 중인지 확인해 달라고 요청한 뒤 다시 시도하세요.';
+
+  @override
   String get connectErrorInvalidKey =>
       '초대 키가 이 방과 일치하지 않습니다. 호스트에게 새 초대를 요청하세요.';
 

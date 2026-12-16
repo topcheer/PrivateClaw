@@ -149,6 +149,23 @@ class AppLocalizationsPt extends AppLocalizations {
       'Esta sala não existe mais. Peça ao anfitrião um novo convite.';
 
   @override
+  String get connectErrorHostOffline =>
+      'O computador que hospeda esta sala está offline. Peça ao anfitrião para iniciar o OpenClaw e tente novamente.';
+
+  @override
+  String get connectErrorSessionInUse =>
+      'Esta sala já está aberta noutra app. Feche-a lá e tente novamente.';
+
+  @override
+  String connectErrorAttachTimeout(String relay) {
+    return '$relay não confirmou a sala a tempo. Tente novamente em instantes.';
+  }
+
+  @override
+  String get connectErrorHandshakeTimeout =>
+      'O anfitrião da sala não respondeu. Peça ao anfitrião para verificar se o OpenClaw está em execução e tente novamente.';
+
+  @override
   String get connectErrorInvalidKey =>
       'A chave do convite não corresponde a esta sala. Peça ao anfitrião um novo convite.';
 
@@ -576,6 +593,23 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get connectErrorSessionNotFound =>
       'Esta sala não existe mais. Peça ao anfitrião um novo convite.';
+
+  @override
+  String get connectErrorHostOffline =>
+      'O computador que hospeda esta sala está offline. Peça ao anfitrião para iniciar o OpenClaw e tente novamente.';
+
+  @override
+  String get connectErrorSessionInUse =>
+      'Esta sala já está aberta em outro aplicativo. Feche-a lá e tente novamente.';
+
+  @override
+  String connectErrorAttachTimeout(String relay) {
+    return '$relay não confirmou a sala a tempo. Tente novamente em instantes.';
+  }
+
+  @override
+  String get connectErrorHandshakeTimeout =>
+      'O anfitrião da sala não respondeu. Peça ao anfitrião para verificar se o OpenClaw está em execução e tente novamente.';
 
   @override
   String get connectErrorInvalidKey =>

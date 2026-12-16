@@ -144,6 +144,23 @@ class AppLocalizationsJa extends AppLocalizations {
   String get connectErrorSessionNotFound => 'この部屋はもう存在しません。ホストに新しい招待を頼んでください。';
 
   @override
+  String get connectErrorHostOffline =>
+      'この部屋のホストのコンピュータがオフラインです。ホストに OpenClaw を起動してもらい、もう一度お試しください。';
+
+  @override
+  String get connectErrorSessionInUse =>
+      'この部屋はすでに別のアプリで開いています。そちらで閉じてから、もう一度お試しください。';
+
+  @override
+  String connectErrorAttachTimeout(String relay) {
+    return '$relay が時間内に部屋を確認しませんでした。しばらくしてからもう一度お試しください。';
+  }
+
+  @override
+  String get connectErrorHandshakeTimeout =>
+      '部屋のホストから応答がありません。ホストに OpenClaw が起動していることを確認してもらい、もう一度お試しください。';
+
+  @override
   String get connectErrorInvalidKey => '招待キーがこの部屋と一致しません。ホストに新しい招待を頼んでください。';
 
   @override

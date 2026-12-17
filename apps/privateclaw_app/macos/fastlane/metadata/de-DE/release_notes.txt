@@ -1,4 +1,3 @@
-Der erste Start ist klarer: Die App erklärt, wo Einladungen herkommen, und führt zum ersten Raum.
-Beim Beitritt werden Relay, Handshake und Beigetreten als Schritte angezeigt, mit Abbrechen; Verbindungsfehler sagen, was als Nächstes zu tun ist.
-Sitzungen liegen in einem eigenen Bereich mit Renew per Fingertipp, sichtbarer Restzeit und Bestätigung vor dem Verlassen.
-Nachrichten gleicher Absender werden gruppiert und nach Tagen getrennt; der Composer bietet nur, was gerade funktioniert.
+Der Beitritt zu einem Raum dreht sich nicht mehr endlos: Ist der Host-Computer des Raums offline oder antwortet nicht, zeigt die App dies direkt unter dem Einladungsfeld an und du kannst es einfach erneut versuchen.
+Verbindungsfortschritt und die Schaltfläche „Abbrechen“ bleiben bei der Standardfenstergröße sichtbar, und die App stoppt von selbst, wenn das Relay oder der Raum-Host nicht rechtzeitig antwortet.
+Fragen oder ein hängender Beitritt? Siehe privateclaw.us/support für Schritt-für-Schritt-Hilfe.

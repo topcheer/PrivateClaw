@@ -1,4 +1,3 @@
-Lần mở đầu tiên rõ ràng hơn: ứng dụng giải thích lời mời đến từ đâu và dẫn bạn vào phòng đầu tiên.
-Khi tham gia hiển thị các bước relay, bắt tay, đã vào kèm nút Hủy; lỗi kết nối cho biết việc cần làm tiếp theo.
-Phiên có bảng riêng với Gia hạn một chạm, thời gian còn lại luôn hiển thị và xác nhận trước khi rời phòng.
-Tin nhắn cùng người gửi được gộp và ngăn cách theo ngày; ô soạn chỉ hiện những gì dùng được ngay.
+Việc tham gia phòng không còn tải mãi nữa: nếu máy chủ của phòng ngoại tuyến hoặc không phản hồi, ứng dụng sẽ thông báo ngay dưới ô lời mời và bạn có thể thử lại một cách đơn giản.
+Tiến trình kết nối và nút Hủy vẫn hiển thị ở kích thước cửa sổ mặc định, và ứng dụng sẽ tự dừng khi relay hoặc máy chủ phòng không phản hồi kịp thời.
+Có câu hỏi hoặc không tham gia được? Xem privateclaw.us/support để được hướng dẫn từng bước.

@@ -1,4 +1,3 @@
-El primer arranque es más claro: la app explica de dónde vienen las invitaciones y guía hacia la primera sala.
-Al unirse se muestran los pasos relay, handshake y unido, con Cancelar; los errores de conexión indican qué hacer después.
-Las sesiones tienen un panel propio con Renovar en un toque, tiempo restante visible y confirmación antes de salir.
-Los mensajes del mismo remitente se agrupan y se separan por días; el compositor solo ofrece lo que funciona ahora.
+Unirse a una sala ya no gira infinitamente: si el equipo anfitrión de la sala está desconectado o no responde, la app lo indica justo debajo del campo de invitación y puedes simplemente volver a intentarlo.
+El progreso de conexión y su botón Cancelar permanecen visibles con el tamaño de ventana predeterminado, y la app se detiene sola cuando el relé o el anfitrión de la sala no responden a tiempo.
+¿Preguntas o un problema al unirte? Consulta privateclaw.us/support para obtener ayuda paso a paso.

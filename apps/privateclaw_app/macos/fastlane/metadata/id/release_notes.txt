@@ -1,4 +1,3 @@
-Pembukaan pertama lebih jelas: aplikasi menjelaskan asal undangan dan memandu ke ruang pertama.
-Saat bergabung, langkah relay, handshake, dan bergabung ditampilkan dengan tombol Batal; galat koneksi menjelaskan langkah berikutnya.
-Sesi punya panel khusus dengan Perpanjang sekali ketuk, sisa waktu selalu terlihat, dan konfirmasi sebelum keluar.
-Pesan dari pengirim yang sama dikelompokkan dan dipisah per hari; komposer hanya menampilkan yang bisa dipakai sekarang.
+Bergabung ke ruangan tidak lagi berputar selamanya: jika komputer host ruangan sedang offline atau tidak merespons, aplikasi akan memberi tahu tepat di bawah kolom undangan dan Anda cukup mencoba lagi.
+Progres koneksi dan tombol Batalnya tetap terlihat pada ukuran jendela default, dan aplikasi berhenti dengan sendirinya jika relay atau host ruangan tidak merespons tepat waktu.
+Ada pertanyaan atau gagal bergabung? Kunjungi privateclaw.us/support untuk bantuan langkah demi langkah.

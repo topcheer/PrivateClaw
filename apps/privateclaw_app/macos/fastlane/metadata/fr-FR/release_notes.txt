@@ -1,4 +1,3 @@
-Premier lancement plus clair : l'app explique d'où viennent les invitations et guide vers le premier salon.
-La connexion affiche les étapes relai, négociation et rejoint avec Annuler ; les erreurs indiquent quoi faire ensuite.
-Les sessions ont un panneau dédié avec Renouvellement en un geste, temps restant visible et confirmation avant de quitter.
-Les messages d'un même expéditeur sont groupés et séparés par jour ; la zone de saisie ne propose que ce qui fonctionne.
+Rejoindre une salle ne tourne plus indéfiniment : si l'ordinateur hôte de la salle est hors ligne ou ne répond pas, l'app l'indique juste sous le champ d'invitation et vous pouvez simplement réessayer.
+La progression de la connexion et son bouton Annuler restent visibles à la taille de fenêtre par défaut, et l'app s'arrête d'elle-même lorsque le relais ou l'hôte de la salle ne répond pas à temps.
+Des questions ou un blocage lors de la connexion ? Consultez privateclaw.us/support pour une aide étape par étape.

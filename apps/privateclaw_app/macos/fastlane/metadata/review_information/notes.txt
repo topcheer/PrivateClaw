@@ -7,16 +7,16 @@ Hearth Room is the Mac client for PrivateClaw, an open-source, invite-only, end-
 No account, sign-up, subscription, or third-party login is involved. Messages are end-to-end encrypted; the relay only ever sees ciphertext plus delivery metadata.
 
 HOW TO TEST - READY-TO-USE INVITES (attached)
-Attached to this submission: hearth-app-review-pairing-0.1.20.zip, containing two invites, each as text and as a QR image:
+Attached to this submission: hearth-app-review-pairing-0.1.22.zip, containing two invites, each as text and as a QR image:
 - direct-pairing.txt / direct-pairing-qr.png  (one-to-one room, the default flow)
 - group-pairing.txt / group-pairing-qr.png    (group room; scan it on two devices or installs to see shared-room behaviour)
 In the Mac app, open the saved QR image (or paste the invite text). The invites are valid until 2026-12-24. If a session nears expiry during review, use the in-app renew control or send /renew-session.
 
 Direct invite URI:
-privateclaw://connect?payload=eyJ2ZXJzaW9uIjoxLCJzZXNzaW9uSWQiOiI2ZDQ2NjViNi02MDM5LTQzOGYtODE5NS03OGYyMTcxMTFiNzUiLCJzZXNzaW9uS2V5IjoiVTdHX2p0ZjZ5OWh3REFSSEM1VHM3RXR4RXJyXzhQUHA0UEZQc0MwNV94MCIsImFwcFdzVXJsIjoid3NzOi8vcmVsYXkucHJpdmF0ZWNsYXcudXMvd3MvYXBwP3Nlc3Npb25JZD02ZDQ2NjViNi02MDM5LTQzOGYtODE5NS03OGYyMTcxMTFiNzUiLCJleHBpcmVzQXQiOiIyMDI2LTEyLTI0VDA0OjI0OjQ2Ljg1NFoiLCJwcm92aWRlckxhYmVsIjoiUHJpdmF0ZUNsYXciLCJyZWxheUxhYmVsIjoicmVsYXkucHJpdmF0ZWNsYXcudXMifQ
+privateclaw://connect?payload=eyJ2ZXJzaW9uIjoxLCJzZXNzaW9uSWQiOiIwMDczYWQ2Ny04Yzk0LTQ4YTEtYjNiMC0yOTI4N2VlMzc3MDIiLCJzZXNzaW9uS2V5IjoiVmhCQ09BY1k5TjBEU2xkRjZwT2ZvZEpuXzhtcVQwRzBBTG9veHBUNHlLVSIsImFwcFdzVXJsIjoid3NzOi8vcmVsYXkucHJpdmF0ZWNsYXcudXMvd3MvYXBwP3Nlc3Npb25JZD0wMDczYWQ2Ny04Yzk0LTQ4YTEtYjNiMC0yOTI4N2VlMzc3MDIiLCJleHBpcmVzQXQiOiIyMDI2LTEyLTI0VDAwOjEwOjA3LjY4OVoiLCJwcm92aWRlckxhYmVsIjoiUHJpdmF0ZUNsYXciLCJyZWxheUxhYmVsIjoicmVsYXkucHJpdmF0ZWNsYXcudXMifQ
 
 Group invite URI:
-privateclaw://connect?payload=eyJ2ZXJzaW9uIjoxLCJzZXNzaW9uSWQiOiJmYjcwMmU5NS1lM2JmLTQxZWUtYjRlYy01ZTE4NjNjMDMwYTciLCJzZXNzaW9uS2V5IjoielBuS1l3VXdHdEpTd3ZlLUxydGpMaWdaMGw4Vjk4N1AzLWRzc1hSX3NMVSIsImFwcFdzVXJsIjoid3NzOi8vcmVsYXkucHJpdmF0ZWNsYXcudXMvd3MvYXBwP3Nlc3Npb25JZD1mYjcwMmU5NS1lM2JmLTQxZWUtYjRlYy01ZTE4NjNjMDMwYTciLCJleHBpcmVzQXQiOiIyMDI2LTEyLTI0VDA0OjI0OjU2LjA5NFoiLCJncm91cE1vZGUiOnRydWUsInByb3ZpZGVyTGFiZWwiOiJQcml2YXRlQ2xhdyIsInJlbGF5TGFiZWwiOiJyZWxheS5wcml2YXRlY2xhdy51cyJ9
+privateclaw://connect?payload=eyJ2ZXJzaW9uIjoxLCJzZXNzaW9uSWQiOiJmNTRiMzI5Zi1hYTc1LTRiN2EtOGVkNS0wNzZmNDdjZDRkY2YiLCJzZXNzaW9uS2V5IjoiZVNHa3pzLXktazV2TGllMkU2TDgyOTYtUlk0Q2Nsc2pVcFhnQk54MHBCSSIsImFwcFdzVXJsIjoid3NzOi8vcmVsYXkucHJpdmF0ZWNsYXcudXMvd3MvYXBwP3Nlc3Npb25JZD1mNTRiMzI5Zi1hYTc1LTRiN2EtOGVkNS0wNzZmNDdjZDRkY2YiLCJleHBpcmVzQXQiOiIyMDI2LTEyLTI0VDAwOjEwOjE3LjU1MloiLCJncm91cE1vZGUiOnRydWUsInByb3ZpZGVyTGFiZWwiOiJQcml2YXRlQ2xhdyIsInJlbGF5TGFiZWwiOiJyZWxheS5wcml2YXRlY2xhdy51cyJ9
 
 WALKTHROUGH VIDEO - how the desktop side works
 Rooms are created by the desktop component, so the Mac app needs an invite before it can open a room. This recording shows the real flow end to end (desktop component creates the room -> iPhone joins -> messages flow both ways, encrypted):
@@ -25,5 +25,10 @@ The desktop component is free and open source: https://github.com/topcheer/Priva
 
 If you would like a live invite for this build, reply through App Store Connect review messaging and we will provide a fresh one within a few hours (it can be made permanent for review).
 
-WHAT'S NEW IN 0.1.21
+WHAT'S NEW IN 0.1.22
+Fixes the issue from the previous review ("the app keeps loading after entering the invite URI"). Cause: the review invites had been hosted on a room computer whose desktop component had gone offline, and the app kept retrying the relay silently, with its connection status hidden below the fold of the pairing card. In 0.1.22 a first-time join that cannot succeed now ends right away with a message the user can act on - "The room's host computer is offline. Ask the room owner to start OpenClaw, then try again." - shown directly under the invite field together with the Join button, so it can be retried. Joining shows relay/handshake/joined progress with a Cancel button that stays visible at the default window size, and the app also stops on its own if the relay or the room host never answers (instead of spinning forever). No account, network, or privacy behaviour changed. Support page: https://privateclaw.us/support/
+
+The invites above were created fresh for this submission and their room computer is online; if a join ever shows the host-offline message, reply through review messaging and we will issue a fresh invite within a few hours.
+
+PREVIOUSLY, IN 0.1.21
 This version refreshes the app's user experience only: a first-run guide, step-wise connection progress with Cancel, readable connection errors, a dedicated session panel with a Renew button, grouped messages with date separators, and a composer that only shows actions that work in the current state. No new account, purchase, data collection, or permission is involved.

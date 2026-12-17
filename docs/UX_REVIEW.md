@@ -51,9 +51,24 @@ full suite 82 green.
 Tests: 15 in `test/user_experience_test.dart` (sheet page + Renew, slash chips,
 Cmd+Enter, plus the earlier cases); full suite 85 green.
 
+## Shipped in the fourth pass (first-launch tour, 2026-12-17)
+
+| Problem | Change | Where |
+| --- | --- | --- |
+| The first-run empty state was the only introduction: two lines of text under the pairing card, easy to miss, nothing that explained privacy before the first join. | Three-page first-launch tour replaces the pairing screen on a fresh install: **what it is** (private chat with your own assistant), **how to join** (one-time invite, QR scan or link, "Get PrivateClaw for desktop"), **privacy** (no account, end-to-end encrypted, open source). One idea per page, a single primary button (Continue → Get started), Skip, ←/→/Enter/Esc navigation, animated page dots. Finished or skipped once, it is persisted in `privateclaw_preferences.json` and never returns on its own; store-screenshot preview mode never shows it. | `widgets/first_run_onboarding.dart`, `_maybeShowFirstRunOnboarding`, `_finishFirstRunOnboarding` |
+| Once a room was joined there was no way to re-read the introduction, and the app had no Help menu entry. | The tour can be reopened from **Help → Watch the intro again** (and from the first-run screen) as a full-screen route that also works over a live session and returns to the chat afterwards. The macOS menu bar is now a `PlatformMenuBar` with the standard entries re-declared: platform-provided About/Services/Hide/Quit and Minimize/Zoom/Full Screen, plus an Edit menu whose ⌘Z/⇧⌘Z/⌘X/⌘C/⌘V/⌘A invoke Flutter's text editing intents so composer editing keys keep working. Menu titles and Undo/Redo are localized. | `_buildPlatformMenus`, `_replayFirstRunOnboarding`, `test/flutter_test_config.dart` (mocks `SystemChannels.menu`) |
+
+Tests: 9 in `test/first_run_onboarding_test.dart` (first launch, walk-through,
+skip + persistence + relaunch, replay from the first-run screen, website link,
+arrow keys, Help menu structure with standard items, replay over a live
+session, preview mode); full suite 101 green. Rendered 800×600 light/dark
+shots were used to check the layout.
+
 ## Next
 
 The roadmap from the first review is fully shipped. Store screenshots were
 regenerated for 0.1.21 from the real app (the iPad status-bar date, a simulator
-limitation, is now painted over by `retouch_ipad_status_bar`). Nothing is
-pending on the UX side.
+limitation, is now painted over by `retouch_ipad_status_bar`). The first-launch
+tour is in place; a real-app screenshot pass of the tour inside the isolated
+test VM is still worth doing once that VM is free. Nothing else is pending on
+the UX side.

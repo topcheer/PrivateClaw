@@ -668,6 +668,19 @@ void main() {
         find.byKey(const ValueKey<String>('session-connect-progress')),
         findsOneWidget,
       );
+      // At the default 800x600 window the pairing card scrolls; join progress
+      // and Cancel must still be on screen without scrolling the card, or the
+      // window looks like nothing is happening (App Review 2.1a).
+      expect(
+        find
+            .byKey(const ValueKey<String>('connect-cancel-button'))
+            .hitTestable(),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const ValueKey<String>('sticky-connection-panel')),
+        findsOneWidget,
+      );
 
       // Host computer offline: the relay's technical wording is replaced by
       // something the user can act on, and the spinner is gone.
@@ -681,11 +694,14 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(
-        find.text(
-          "The room's host computer is offline. Ask the room owner to start "
-          'OpenClaw, then try again.',
-        ),
+        find
+            .text(
+              "The room's host computer is offline. Ask the room owner to start "
+              'OpenClaw, then try again.',
+            )
+            .hitTestable(),
         findsOneWidget,
+        reason: 'the error must be readable without scrolling the card',
       );
       expect(
         find.textContaining('not registered with the relay'),
@@ -695,10 +711,50 @@ void main() {
         find.byKey(const ValueKey<String>('session-connect-progress')),
         findsNothing,
       );
+      expect(
+        find.byKey(const ValueKey<String>('session-status-panel')),
+        findsOneWidget,
+        reason: 'the error panel is shown once, outside the scrolling card',
+      );
+      expect(
+        find
+            .byKey(const ValueKey<String>('connect-session-button'))
+            .hitTestable(),
+        findsOneWidget,
+        reason: 'Join stays on screen for a retry',
+      );
       final FilledButton joinButton = tester.widget<FilledButton>(
         find.byKey(const ValueKey<String>('connect-session-button')),
       );
       expect(joinButton.onPressed, isNotNull);
+
+      // The relay's wording once the host's connection has dropped (the
+      // App Review case: the reviewer's invite was hosted on a machine whose
+      // gateway had gone away) reads the same to the user.
+      client.emit(
+        const PrivateClawSessionEvent(
+          notice: PrivateClawSessionNotice.relayError,
+          details:
+              'PrivateClaw session host is currently offline. Ask the host to '
+              'reopen the session.',
+          reasonCode: 'provider_unavailable',
+          connectionStatus: PrivateClawSessionStatus.error,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find
+            .text(
+              "The room's host computer is offline. Ask the room owner to start "
+              'OpenClaw, then try again.',
+            )
+            .hitTestable(),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining('session host is currently offline'),
+        findsNothing,
+      );
 
       client.emit(
         const PrivateClawSessionEvent(

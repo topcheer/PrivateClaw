@@ -361,6 +361,21 @@ class _PrivateClawHomePageState extends State<PrivateClawHomePage>
       _sessionStatus == PrivateClawSessionStatus.connecting ||
       _sessionStatus == PrivateClawSessionStatus.relayAttached ||
       _sessionStatus == PrivateClawSessionStatus.reconnecting;
+
+  /// First joins and terminal errors keep the status panel on screen.
+  ///
+  /// The pairing card scrolls on small windows (its height is capped at 55% of
+  /// the window), and its status panel is the last row: at the default 800x600
+  /// window a join shows nothing at all until the card is scrolled, which reads
+  /// as "stuck loading". While a first join is in flight, and after it ends in
+  /// an error, the panel is rendered below the card instead of inside it. Once
+  /// the relay attaches, the session panel overlay takes over (it carries the
+  /// same status panel), so the card is gone and so is this one.
+  bool get _showsStickyConnectionPanel =>
+      !_canCollapsePairingPanel &&
+      ((!_hasConnectedSession && _isConnectingPhase) ||
+          (_sessionStatus == PrivateClawSessionStatus.error &&
+              _lastConnectErrorText != null));
   int get _connectStepIndex => switch (_sessionStatus) {
     PrivateClawSessionStatus.active => 2,
     PrivateClawSessionStatus.relayAttached => 1,
@@ -3005,6 +3020,8 @@ class _PrivateClawHomePageState extends State<PrivateClawHomePage>
                           child: _buildPairingSection(context, l10n),
                         ),
                       ),
+                    if (_showsStickyConnectionPanel)
+                      _buildStickyConnectionPanel(context, l10n),
                     if (_showsSessionRenewPrompt)
                       _buildPersistentSessionRenewBanner(context, l10n),
                     Expanded(child: _buildMessageList(l10n)),
@@ -3615,12 +3632,27 @@ class _PrivateClawHomePageState extends State<PrivateClawHomePage>
                 const SizedBox(height: 12),
                 _buildParticipantChips(),
               ],
-              const SizedBox(height: 12),
-              _buildStatusPanel(context, l10n),
+              if (!_showsStickyConnectionPanel) ...<Widget>[
+                const SizedBox(height: 12),
+                _buildStatusPanel(context, l10n),
+              ],
             ],
           ),
         ),
       ),
+    );
+  }
+
+  /// Status panel between the pairing card and the message list, outside the
+  /// card's scroll view, so progress, Cancel and join errors stay visible.
+  Widget _buildStickyConnectionPanel(
+    BuildContext context,
+    AppLocalizations l10n,
+  ) {
+    return Padding(
+      key: const ValueKey<String>('sticky-connection-panel'),
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+      child: _buildStatusPanel(context, l10n),
     );
   }
 
@@ -4260,6 +4292,7 @@ class _PrivateClawHomePageState extends State<PrivateClawHomePage>
   String? _humanizeRelayReasonCode(AppLocalizations l10n, String? code) {
     switch (code) {
       case 'provider_not_ready':
+      case 'provider_unavailable':
         return l10n.connectErrorHostOffline;
       case 'session_in_use':
         return l10n.connectErrorSessionInUse;

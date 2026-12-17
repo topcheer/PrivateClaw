@@ -323,6 +323,58 @@ void main() {
     expect(recording.hasStatus(PrivateClawSessionStatus.closed), isFalse);
   });
 
+  test('provider_unavailable (host connection dropped) on a first join ends it '
+      'the same way instead of reconnecting forever', () async {
+    await relay.close();
+    final _FakeRelay droppedRelay = await _FakeRelay.start((
+      WebSocket socket,
+      int index,
+    ) async {
+      socket.add(
+        jsonEncode(<String, Object?>{
+          'type': 'relay:error',
+          'code': 'provider_unavailable',
+          'message':
+              'PrivateClaw session host is currently offline. Ask the host to '
+              'reopen the session.',
+          'sessionId': 'host-dropped',
+        }),
+      );
+      await socket.close(
+        WebSocketStatus.policyViolation,
+        'provider_unavailable',
+      );
+    });
+    addTearDown(droppedRelay.close);
+
+    final PrivateClawSessionClient client = PrivateClawSessionClient(
+      _inviteFor(droppedRelay, 'host-dropped'),
+      identity: PrivateClawIdentity(
+        appId: 'app-one',
+        createdAt: DateTime.utc(2030, 1, 1),
+      ),
+      attachTimeout: _shortDeadline,
+      welcomeTimeout: _shortDeadline,
+    );
+    final _Recording recording = _Recording(client);
+    addTearDown(recording.dispose);
+
+    await client.connect();
+    await Future<void>.delayed(_noReconnectWindow);
+
+    expect(droppedRelay.connectionCount, 1);
+    expect(
+      recording.events.any(
+        (PrivateClawSessionEvent event) =>
+            event.notice == PrivateClawSessionNotice.relayError &&
+            event.reasonCode == 'provider_unavailable' &&
+            event.connectionStatus == PrivateClawSessionStatus.error,
+      ),
+      isTrue,
+    );
+    expect(recording.hasStatus(PrivateClawSessionStatus.reconnecting), isFalse);
+  });
+
   test('provider_not_ready after a live session keeps reconnecting instead of '
       'ending the session', () async {
     await relay.close();

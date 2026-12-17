@@ -35,11 +35,13 @@ const Set<String> _terminalRelayErrorCodes = <String>{
 };
 
 /// Relay errors that mean a join cannot succeed right now: the host computer
-/// is offline, or the room is open in another app. A first-time join stops
-/// with a message the user can act on instead of reconnecting forever; a live
-/// session that drops keeps reconnecting as before.
+/// is offline (`provider_not_ready` while it registers, `provider_unavailable`
+/// once its connection has dropped), or the room is open in another app. A
+/// first-time join stops with a message the user can act on instead of
+/// reconnecting forever; a live session that drops keeps reconnecting as before.
 const Set<String> _joinBlockingRelayErrorCodes = <String>{
   'provider_not_ready',
+  'provider_unavailable',
   'session_in_use',
 };
 
@@ -435,9 +437,10 @@ class PrivateClawSessionClient {
         final bool isTerminalRelayError = _terminalRelayErrorCodes.contains(
           errorCode,
         );
-        // A host that is offline, or a room open in another app, ends a
-        // first-time join with a message the user can act on. A live session
-        // that drops keeps reconnecting as before.
+        // A host that is offline (not registered yet, or its connection has
+        // dropped), or a room open in another app, ends a first-time join with
+        // a message the user can act on. A live session that drops keeps
+        // reconnecting as before.
         final bool endsJoin =
             isTerminalRelayError ||
             (!_sawWelcome && _joinBlockingRelayErrorCodes.contains(errorCode));

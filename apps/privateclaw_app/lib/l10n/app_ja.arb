@@ -44,6 +44,11 @@
   "onboardingPointEncrypted": "リレーには暗号文しか見えない",
   "onboardingPointOpenSource": "オープンソースなので自分で監査できる",
   "onboardingReplay": "紹介をもう一度見る",
+  "menuEditTitle": "編集",
+  "menuWindowTitle": "ウィンドウ",
+  "menuHelpTitle": "ヘルプ",
+  "menuUndo": "取り消す",
+  "menuRedo": "やり直す",
   "@onboardingStepLabel": {
     "description": "Accessibility label announcing the current tour page.",
     "placeholders": {

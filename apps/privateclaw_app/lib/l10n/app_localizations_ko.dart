@@ -138,6 +138,21 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingReplay => '소개 다시 보기';
 
   @override
+  String get menuEditTitle => '편집';
+
+  @override
+  String get menuWindowTitle => '윈도우';
+
+  @override
+  String get menuHelpTitle => '도움말';
+
+  @override
+  String get menuUndo => '실행 취소';
+
+  @override
+  String get menuRedo => '다시 실행';
+
+  @override
   String get sendHintActive => '암호화된 메시지 보내기…';
 
   @override

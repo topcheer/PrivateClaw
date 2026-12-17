@@ -136,6 +136,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboardingReplay => '再看一遍介绍';
 
   @override
+  String get menuEditTitle => '编辑';
+
+  @override
+  String get menuWindowTitle => '窗口';
+
+  @override
+  String get menuHelpTitle => '帮助';
+
+  @override
+  String get menuUndo => '撤销';
+
+  @override
+  String get menuRedo => '重做';
+
+  @override
   String get sendHintActive => '发送加密消息…';
 
   @override
@@ -609,6 +624,21 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get onboardingReplay => '再看一次介紹';
+
+  @override
+  String get menuEditTitle => '編輯';
+
+  @override
+  String get menuWindowTitle => '視窗';
+
+  @override
+  String get menuHelpTitle => '說明';
+
+  @override
+  String get menuUndo => '復原';
+
+  @override
+  String get menuRedo => '重做';
 
   @override
   String get sendHintActive => '傳送加密訊息…';

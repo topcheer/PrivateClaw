@@ -142,6 +142,21 @@ class AppLocalizationsVi extends AppLocalizations {
   String get onboardingReplay => 'Xem lại phần giới thiệu';
 
   @override
+  String get menuEditTitle => 'Chỉnh sửa';
+
+  @override
+  String get menuWindowTitle => 'Cửa sổ';
+
+  @override
+  String get menuHelpTitle => 'Trợ giúp';
+
+  @override
+  String get menuUndo => 'Hoàn tác';
+
+  @override
+  String get menuRedo => 'Làm lại';
+
+  @override
   String get sendHintActive => 'Gửi tin nhắn được mã hóa…';
 
   @override

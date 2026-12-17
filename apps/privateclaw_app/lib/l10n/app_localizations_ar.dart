@@ -140,6 +140,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onboardingReplay => 'شاهد المقدمة مرة أخرى';
 
   @override
+  String get menuEditTitle => 'تحرير';
+
+  @override
+  String get menuWindowTitle => 'نافذة';
+
+  @override
+  String get menuHelpTitle => 'مساعدة';
+
+  @override
+  String get menuUndo => 'تراجع';
+
+  @override
+  String get menuRedo => 'إعادة';
+
+  @override
   String get sendHintActive => 'إرسال رسالة مشفرة…';
 
   @override

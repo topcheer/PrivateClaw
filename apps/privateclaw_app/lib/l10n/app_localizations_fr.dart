@@ -144,6 +144,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get onboardingReplay => 'Revoir l\'introduction';
 
   @override
+  String get menuEditTitle => 'Édition';
+
+  @override
+  String get menuWindowTitle => 'Fenêtre';
+
+  @override
+  String get menuHelpTitle => 'Aide';
+
+  @override
+  String get menuUndo => 'Annuler';
+
+  @override
+  String get menuRedo => 'Rétablir';
+
+  @override
   String get sendHintActive => 'Envoyer un message chiffré…';
 
   @override

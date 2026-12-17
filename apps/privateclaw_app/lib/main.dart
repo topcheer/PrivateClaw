@@ -8,6 +8,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
@@ -311,6 +312,11 @@ class _PrivateClawHomePageState extends State<PrivateClawHomePage>
   /// True while the first-launch tour covers the pairing screen. Persisted
   /// separately from sessions so it never comes back once finished/skipped.
   bool _showFirstRunOnboarding = false;
+
+  /// macOS menu bar, rebuilt only when the locale changes (PlatformMenuBar
+  /// re-sends the whole menu to the platform whenever its item list changes).
+  List<PlatformMenuItem>? _platformMenus;
+  Locale? _platformMenusLocale;
   int _attachmentCounter = 0;
   PrivateClawIdentity? _identity;
   Timer? _sessionExpiryRefreshTimer;
@@ -2985,7 +2991,10 @@ class _PrivateClawHomePageState extends State<PrivateClawHomePage>
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context)!;
     if (_showFirstRunOnboarding) {
-      return _buildFirstRunOnboardingScaffold();
+      return _wrapWithPlatformMenuBar(
+        context,
+        _buildFirstRunOnboardingScaffold(onFinished: _finishFirstRunOnboarding),
+      );
     }
     final double keyboardInset = MediaQuery.viewInsetsOf(context).bottom;
     final double emojiPanelHeight = _isEmojiPickerVisible
@@ -2993,7 +3002,7 @@ class _PrivateClawHomePageState extends State<PrivateClawHomePage>
         : 0;
     final double bottomInset = _isEmojiPickerVisible ? 0 : keyboardInset;
 
-    return Scaffold(
+    final Widget scaffold = Scaffold(
       resizeToAvoidBottomInset: false,
       appBar: AppBar(
         automaticallyImplyLeading: false,
@@ -3051,11 +3060,141 @@ class _PrivateClawHomePageState extends State<PrivateClawHomePage>
         ),
       ),
     );
+    return _wrapWithPlatformMenuBar(context, scaffold);
+  }
+
+  /// Installs the macOS menu bar around [child]. On every rebuild the cached
+  /// menu list is reused unless the locale changed, so typing in the composer
+  /// does not re-send the menu to the platform on each keystroke.
+  Widget _wrapWithPlatformMenuBar(BuildContext context, Widget child) {
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.macOS) {
+      return child;
+    }
+    final Locale locale = Localizations.localeOf(context);
+    if (_platformMenus == null || _platformMenusLocale != locale) {
+      _platformMenus = _buildPlatformMenus(context);
+      _platformMenusLocale = locale;
+    }
+    return PlatformMenuBar(
+      key: const ValueKey<String>('app-platform-menu-bar'),
+      menus: _platformMenus!,
+      child: child,
+    );
+  }
+
+  /// App / Edit / Window / Help. PlatformMenuBar replaces the whole native
+  /// menu bar, so the standard items have to be re-declared: the app and
+  /// window menus use the platform-provided entries, and the Edit menu maps
+  /// the usual shortcuts onto Flutter's text editing intents so copy, paste,
+  /// undo and friends keep working in the composer.
+  List<PlatformMenuItem> _buildPlatformMenus(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
+    final MaterialLocalizations material = MaterialLocalizations.of(context);
+    const SelectionChangedCause cause = SelectionChangedCause.keyboard;
+    void edit(Intent intent) {
+      final BuildContext? focusContext =
+          FocusManager.instance.primaryFocus?.context;
+      if (focusContext != null) {
+        Actions.maybeInvoke(focusContext, intent);
+      }
+    }
+
+    return <PlatformMenuItem>[
+      PlatformMenu(
+        // The application menu title comes from the bundle, not this label.
+        label: l10n.appTitle,
+        menus: <PlatformMenuItem>[
+          const PlatformProvidedMenuItem(
+            type: PlatformProvidedMenuItemType.about,
+          ),
+          const PlatformProvidedMenuItem(
+            type: PlatformProvidedMenuItemType.servicesSubmenu,
+          ),
+          const PlatformProvidedMenuItem(
+            type: PlatformProvidedMenuItemType.hide,
+          ),
+          const PlatformProvidedMenuItem(
+            type: PlatformProvidedMenuItemType.hideOtherApplications,
+          ),
+          const PlatformProvidedMenuItem(
+            type: PlatformProvidedMenuItemType.showAllApplications,
+          ),
+          const PlatformProvidedMenuItem(
+            type: PlatformProvidedMenuItemType.quit,
+          ),
+        ],
+      ),
+      PlatformMenu(
+        label: l10n.menuEditTitle,
+        menus: <PlatformMenuItem>[
+          PlatformMenuItem(
+            label: l10n.menuUndo,
+            shortcut: const SingleActivator(LogicalKeyboardKey.keyZ, meta: true),
+            onSelected: () => edit(UndoTextIntent(cause)),
+          ),
+          PlatformMenuItem(
+            label: l10n.menuRedo,
+            shortcut: const SingleActivator(
+              LogicalKeyboardKey.keyZ,
+              meta: true,
+              shift: true,
+            ),
+            onSelected: () => edit(RedoTextIntent(cause)),
+          ),
+          PlatformMenuItem(
+            label: material.cutButtonLabel,
+            shortcut: const SingleActivator(LogicalKeyboardKey.keyX, meta: true),
+            onSelected: () => edit(CopySelectionTextIntent.cut(cause)),
+          ),
+          PlatformMenuItem(
+            label: material.copyButtonLabel,
+            shortcut: const SingleActivator(LogicalKeyboardKey.keyC, meta: true),
+            onSelected: () => edit(CopySelectionTextIntent.copy),
+          ),
+          PlatformMenuItem(
+            label: material.pasteButtonLabel,
+            shortcut: const SingleActivator(LogicalKeyboardKey.keyV, meta: true),
+            onSelected: () => edit(PasteTextIntent(cause)),
+          ),
+          PlatformMenuItem(
+            label: material.selectAllButtonLabel,
+            shortcut: const SingleActivator(LogicalKeyboardKey.keyA, meta: true),
+            onSelected: () => edit(SelectAllTextIntent(cause)),
+          ),
+        ],
+      ),
+      PlatformMenu(
+        label: l10n.menuWindowTitle,
+        menus: <PlatformMenuItem>[
+          const PlatformProvidedMenuItem(
+            type: PlatformProvidedMenuItemType.minimizeWindow,
+          ),
+          const PlatformProvidedMenuItem(
+            type: PlatformProvidedMenuItemType.zoomWindow,
+          ),
+          const PlatformProvidedMenuItem(
+            type: PlatformProvidedMenuItemType.toggleFullScreen,
+          ),
+          const PlatformProvidedMenuItem(
+            type: PlatformProvidedMenuItemType.arrangeWindowsInFront,
+          ),
+        ],
+      ),
+      PlatformMenu(
+        label: l10n.menuHelpTitle,
+        menus: <PlatformMenuItem>[
+          PlatformMenuItem(
+            label: l10n.onboardingReplay,
+            onSelected: _replayFirstRunOnboarding,
+          ),
+        ],
+      ),
+    ];
   }
 
   /// The first-launch tour replaces the pairing screen entirely (rather than
   /// covering it), so nothing underneath is focusable or read by VoiceOver.
-  Widget _buildFirstRunOnboardingScaffold() {
+  Widget _buildFirstRunOnboardingScaffold({required VoidCallback onFinished}) {
     return Scaffold(
       resizeToAvoidBottomInset: false,
       appBar: AppBar(
@@ -3066,7 +3205,7 @@ class _PrivateClawHomePageState extends State<PrivateClawHomePage>
       body: SafeArea(
         bottom: false,
         child: FirstRunOnboarding(
-          onFinished: _finishFirstRunOnboarding,
+          onFinished: onFinished,
           onOpenWebsite: () {
             unawaited(_openPrivateClawWebsite());
           },
@@ -4642,8 +4781,41 @@ class _PrivateClawHomePageState extends State<PrivateClawHomePage>
     setState(() => _showFirstRunOnboarding = false);
   }
 
+  /// Explicit replay (Help menu, or the link on the first-run screen): pushes
+  /// the tour as a full-screen route over whatever is on screen, so it also
+  /// works with a live session and simply returns to the chat afterwards.
+  /// Distinct from the automatic first-launch display above, which replaces
+  /// the home screen and is only offered when no session exists.
   void _replayFirstRunOnboarding() {
-    setState(() => _showFirstRunOnboarding = true);
+    if (_showFirstRunOnboarding || !mounted) {
+      return;
+    }
+    final NavigatorState? navigator = Navigator.maybeOf(context);
+    if (navigator == null) {
+      return;
+    }
+    unawaited(
+      navigator.push<void>(
+        PageRouteBuilder<void>(
+          opaque: true,
+          transitionDuration: const Duration(milliseconds: 220),
+          reverseTransitionDuration: const Duration(milliseconds: 180),
+          pageBuilder: (BuildContext routeContext, Animation<double> _, Animation<double> __) {
+            return _buildFirstRunOnboardingScaffold(
+              onFinished: () => Navigator.of(routeContext).maybePop(),
+            );
+          },
+          transitionsBuilder: (
+            BuildContext routeContext,
+            Animation<double> animation,
+            Animation<double> _,
+            Widget child,
+          ) {
+            return FadeTransition(opacity: animation, child: child);
+          },
+        ),
+      ),
+    );
   }
 
   Future<bool> _shouldShowNotificationExplainer() async {

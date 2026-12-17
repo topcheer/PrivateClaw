@@ -44,6 +44,11 @@
   "onboardingPointEncrypted": "Le relais ne voit que du texte chiffré",
   "onboardingPointOpenSource": "Open source, à auditer vous-même",
   "onboardingReplay": "Revoir l'introduction",
+  "menuEditTitle": "Édition",
+  "menuWindowTitle": "Fenêtre",
+  "menuHelpTitle": "Aide",
+  "menuUndo": "Annuler",
+  "menuRedo": "Rétablir",
   "@onboardingStepLabel": {
     "description": "Accessibility label announcing the current tour page.",
     "placeholders": {

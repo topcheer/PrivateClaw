@@ -62,6 +62,9 @@ class _FirstRunOnboardingState extends State<FirstRunOnboarding> {
         const SingleActivator(LogicalKeyboardKey.enter): _next,
         const SingleActivator(LogicalKeyboardKey.space): _next,
         const SingleActivator(LogicalKeyboardKey.arrowRight): _next,
+        // Escape leaves the tour the same way Skip does (handy when it was
+        // re-opened from the Help menu over a live chat).
+        const SingleActivator(LogicalKeyboardKey.escape): () => widget.onFinished(),
         if (_pageIndex > 0)
           const SingleActivator(LogicalKeyboardKey.arrowLeft): () =>
               _goTo(_pageIndex - 1),

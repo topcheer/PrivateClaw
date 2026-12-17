@@ -143,6 +143,21 @@ class AppLocalizationsPt extends AppLocalizations {
   String get onboardingReplay => 'Ver a introdução novamente';
 
   @override
+  String get menuEditTitle => 'Editar';
+
+  @override
+  String get menuWindowTitle => 'Janela';
+
+  @override
+  String get menuHelpTitle => 'Ajuda';
+
+  @override
+  String get menuUndo => 'Anular';
+
+  @override
+  String get menuRedo => 'Refazer';
+
+  @override
   String get sendHintActive => 'Enviar mensagem criptografada…';
 
   @override
@@ -636,6 +651,21 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get onboardingReplay => 'Ver a introdução de novo';
+
+  @override
+  String get menuEditTitle => 'Editar';
+
+  @override
+  String get menuWindowTitle => 'Janela';
+
+  @override
+  String get menuHelpTitle => 'Ajuda';
+
+  @override
+  String get menuUndo => 'Desfazer';
+
+  @override
+  String get menuRedo => 'Refazer';
 
   @override
   String get sendHintActive => 'Enviar mensagem criptografada…';

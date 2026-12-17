@@ -44,6 +44,11 @@
   "onboardingPointEncrypted": "Das Relay sieht nur Chiffretext",
   "onboardingPointOpenSource": "Quelloffen, damit du es selbst prüfen kannst",
   "onboardingReplay": "Einführung noch einmal ansehen",
+  "menuEditTitle": "Bearbeiten",
+  "menuWindowTitle": "Fenster",
+  "menuHelpTitle": "Hilfe",
+  "menuUndo": "Rückgängig",
+  "menuRedo": "Wiederholen",
   "@onboardingStepLabel": {
     "description": "Accessibility label announcing the current tour page.",
     "placeholders": {

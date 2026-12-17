@@ -44,6 +44,11 @@
   "onboardingPointEncrypted": "لا يرى المرجّل سوى النص المشفّر",
   "onboardingPointOpenSource": "مفتوح المصدر لتدققه بنفسك",
   "onboardingReplay": "شاهد المقدمة مرة أخرى",
+  "menuEditTitle": "تحرير",
+  "menuWindowTitle": "نافذة",
+  "menuHelpTitle": "مساعدة",
+  "menuUndo": "تراجع",
+  "menuRedo": "إعادة",
   "@onboardingStepLabel": {
     "description": "Accessibility label announcing the current tour page.",
     "placeholders": {

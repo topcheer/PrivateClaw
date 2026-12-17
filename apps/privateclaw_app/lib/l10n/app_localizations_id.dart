@@ -142,6 +142,21 @@ class AppLocalizationsId extends AppLocalizations {
   String get onboardingReplay => 'Tonton lagi pengenalan';
 
   @override
+  String get menuEditTitle => 'Edit';
+
+  @override
+  String get menuWindowTitle => 'Jendela';
+
+  @override
+  String get menuHelpTitle => 'Bantuan';
+
+  @override
+  String get menuUndo => 'Urungkan';
+
+  @override
+  String get menuRedo => 'Ulangi';
+
+  @override
   String get sendHintActive => 'Kirim pesan terenkripsi…';
 
   @override

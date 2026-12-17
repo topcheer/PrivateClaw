@@ -44,6 +44,11 @@
   "onboardingPointEncrypted": "Relay chỉ thấy bản mã",
   "onboardingPointOpenSource": "Mã nguồn mở để bạn tự kiểm tra",
   "onboardingReplay": "Xem lại phần giới thiệu",
+  "menuEditTitle": "Chỉnh sửa",
+  "menuWindowTitle": "Cửa sổ",
+  "menuHelpTitle": "Trợ giúp",
+  "menuUndo": "Hoàn tác",
+  "menuRedo": "Làm lại",
   "@onboardingStepLabel": {
     "description": "Accessibility label announcing the current tour page.",
     "placeholders": {

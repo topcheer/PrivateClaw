@@ -139,6 +139,21 @@ class AppLocalizationsJa extends AppLocalizations {
   String get onboardingReplay => '紹介をもう一度見る';
 
   @override
+  String get menuEditTitle => '編集';
+
+  @override
+  String get menuWindowTitle => 'ウィンドウ';
+
+  @override
+  String get menuHelpTitle => 'ヘルプ';
+
+  @override
+  String get menuUndo => '取り消す';
+
+  @override
+  String get menuRedo => 'やり直す';
+
+  @override
   String get sendHintActive => '暗号化メッセージを送信…';
 
   @override

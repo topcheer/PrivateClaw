@@ -352,11 +352,41 @@ abstract class AppLocalizations {
   /// **'Open source, so you can audit it'**
   String get onboardingPointOpenSource;
 
-  /// Text button in the first-run empty state that reopens the tour.
+  /// Text button in the first-run empty state, and the Help menu item, that reopen the tour.
   ///
   /// In en, this message translates to:
   /// **'Watch the intro again'**
   String get onboardingReplay;
+
+  /// Title of the macOS Edit menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get menuEditTitle;
+
+  /// Title of the macOS Window menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Window'**
+  String get menuWindowTitle;
+
+  /// Title of the macOS Help menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get menuHelpTitle;
+
+  /// Edit menu item: undo the last text edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get menuUndo;
+
+  /// Edit menu item: redo the last undone text edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Redo'**
+  String get menuRedo;
 
   /// No description provided for @sendHintActive.
   ///

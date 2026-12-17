@@ -122,7 +122,27 @@
   },
   "onboardingReplay": "Watch the intro again",
   "@onboardingReplay": {
-    "description": "Text button in the first-run empty state that reopens the tour."
+    "description": "Text button in the first-run empty state, and the Help menu item, that reopen the tour."
+  },
+  "menuEditTitle": "Edit",
+  "@menuEditTitle": {
+    "description": "Title of the macOS Edit menu."
+  },
+  "menuWindowTitle": "Window",
+  "@menuWindowTitle": {
+    "description": "Title of the macOS Window menu."
+  },
+  "menuHelpTitle": "Help",
+  "@menuHelpTitle": {
+    "description": "Title of the macOS Help menu."
+  },
+  "menuUndo": "Undo",
+  "@menuUndo": {
+    "description": "Edit menu item: undo the last text edit."
+  },
+  "menuRedo": "Redo",
+  "@menuRedo": {
+    "description": "Edit menu item: redo the last undone text edit."
   },
   "sendHintActive": "Send an encrypted message…",
   "sendHintInactive": "Wait for the session to finish connecting…",

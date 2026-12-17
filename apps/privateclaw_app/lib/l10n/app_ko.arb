@@ -44,6 +44,11 @@
   "onboardingPointEncrypted": "릴레이는 암호문만 봄",
   "onboardingPointOpenSource": "오픈소스라 직접 감사 가능",
   "onboardingReplay": "소개 다시 보기",
+  "menuEditTitle": "편집",
+  "menuWindowTitle": "윈도우",
+  "menuHelpTitle": "도움말",
+  "menuUndo": "실행 취소",
+  "menuRedo": "다시 실행",
   "@onboardingStepLabel": {
     "description": "Accessibility label announcing the current tour page.",
     "placeholders": {

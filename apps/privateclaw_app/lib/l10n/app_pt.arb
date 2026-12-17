@@ -44,6 +44,11 @@
   "onboardingPointEncrypted": "O relé só vê texto encriptado",
   "onboardingPointOpenSource": "Código aberto, para auditar você mesmo",
   "onboardingReplay": "Ver a introdução novamente",
+  "menuEditTitle": "Editar",
+  "menuWindowTitle": "Janela",
+  "menuHelpTitle": "Ajuda",
+  "menuUndo": "Anular",
+  "menuRedo": "Refazer",
   "@onboardingStepLabel": {
     "description": "Accessibility label announcing the current tour page.",
     "placeholders": {

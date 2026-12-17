@@ -44,6 +44,11 @@
   "onboardingPointEncrypted": "Relay hanya melihat teks tersandi",
   "onboardingPointOpenSource": "Sumber terbuka, bisa Anda audit sendiri",
   "onboardingReplay": "Tonton lagi pengenalan",
+  "menuEditTitle": "Edit",
+  "menuWindowTitle": "Jendela",
+  "menuHelpTitle": "Bantuan",
+  "menuUndo": "Urungkan",
+  "menuRedo": "Ulangi",
   "@onboardingStepLabel": {
     "description": "Accessibility label announcing the current tour page.",
     "placeholders": {

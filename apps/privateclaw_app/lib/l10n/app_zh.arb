@@ -48,6 +48,11 @@
   "onboardingPointEncrypted": "中继只能看到密文",
   "onboardingPointOpenSource": "开源，可自行审计",
   "onboardingReplay": "再看一遍介绍",
+  "menuEditTitle": "编辑",
+  "menuWindowTitle": "窗口",
+  "menuHelpTitle": "帮助",
+  "menuUndo": "撤销",
+  "menuRedo": "重做",
   "@onboardingStepLabel": {
     "description": "Accessibility label announcing the current tour page.",
     "placeholders": {

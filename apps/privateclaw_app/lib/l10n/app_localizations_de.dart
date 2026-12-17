@@ -144,6 +144,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String get onboardingReplay => 'Einführung noch einmal ansehen';
 
   @override
+  String get menuEditTitle => 'Bearbeiten';
+
+  @override
+  String get menuWindowTitle => 'Fenster';
+
+  @override
+  String get menuHelpTitle => 'Hilfe';
+
+  @override
+  String get menuUndo => 'Rückgängig';
+
+  @override
+  String get menuRedo => 'Wiederholen';
+
+  @override
   String get sendHintActive => 'Verschlüsselte Nachricht senden…';
 
   @override

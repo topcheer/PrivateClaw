@@ -94,6 +94,54 @@ class AppLocalizationsId extends AppLocalizations {
   String get getPrivateClawButton => 'Dapatkan PrivateClaw untuk desktop';
 
   @override
+  String get onboardingSkip => 'Lewati';
+
+  @override
+  String get onboardingContinue => 'Lanjutkan';
+
+  @override
+  String get onboardingGetStarted => 'Mulai';
+
+  @override
+  String onboardingStepLabel(String current, String total) {
+    return 'Langkah $current dari $total';
+  }
+
+  @override
+  String get onboardingPage1Title => 'Chat pribadi dengan asisten Anda sendiri';
+
+  @override
+  String get onboardingPage1Body =>
+      'Hearth Room adalah klien Mac untuk PrivateClaw. Aplikasi ini bergabung ke ruangan yang dihosting di komputer Anda sendiri, sehingga pesan Anda sampai ke asisten yang Anda kendalikan.';
+
+  @override
+  String get onboardingPage2Title => 'Gabung dengan undangan sekali pakai';
+
+  @override
+  String get onboardingPage2Body =>
+      'Aplikasi desktop PrivateClaw gratis di komputer Anda membuat ruangan dan menampilkan kode QR. Pindai dengan kamera atau tempel tautan undangannya.';
+
+  @override
+  String get onboardingPage3Title => 'Tanpa akun. Terenkripsi ujung ke ujung.';
+
+  @override
+  String get onboardingPage3Body =>
+      'Pesan dienkripsi di Mac Anda dan hanya host ruangan yang bisa membacanya. Relay hanya meneruskan teks tersandi.';
+
+  @override
+  String get onboardingPointNoAccount => 'Tanpa akun, tanpa pendaftaran';
+
+  @override
+  String get onboardingPointEncrypted => 'Relay hanya melihat teks tersandi';
+
+  @override
+  String get onboardingPointOpenSource =>
+      'Sumber terbuka, bisa Anda audit sendiri';
+
+  @override
+  String get onboardingReplay => 'Tonton lagi pengenalan';
+
+  @override
   String get sendHintActive => 'Kirim pesan terenkripsi…';
 
   @override

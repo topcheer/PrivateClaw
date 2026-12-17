@@ -30,6 +30,33 @@
   "emptyStateTitle": "Pindai undangan pertamamu",
   "emptyStateBody": "Ruang dibuat oleh PrivateClaw di komputermu. Jalankan /privateclaw di sana, lalu pindai kode QR sekali pakai yang ditampilkan, atau tempel tautan undangan di atas.",
   "getPrivateClawButton": "Dapatkan PrivateClaw untuk desktop",
+  "onboardingSkip": "Lewati",
+  "onboardingContinue": "Lanjutkan",
+  "onboardingGetStarted": "Mulai",
+  "onboardingStepLabel": "Langkah {current} dari {total}",
+  "onboardingPage1Title": "Chat pribadi dengan asisten Anda sendiri",
+  "onboardingPage1Body": "Hearth Room adalah klien Mac untuk PrivateClaw. Aplikasi ini bergabung ke ruangan yang dihosting di komputer Anda sendiri, sehingga pesan Anda sampai ke asisten yang Anda kendalikan.",
+  "onboardingPage2Title": "Gabung dengan undangan sekali pakai",
+  "onboardingPage2Body": "Aplikasi desktop PrivateClaw gratis di komputer Anda membuat ruangan dan menampilkan kode QR. Pindai dengan kamera atau tempel tautan undangannya.",
+  "onboardingPage3Title": "Tanpa akun. Terenkripsi ujung ke ujung.",
+  "onboardingPage3Body": "Pesan dienkripsi di Mac Anda dan hanya host ruangan yang bisa membacanya. Relay hanya meneruskan teks tersandi.",
+  "onboardingPointNoAccount": "Tanpa akun, tanpa pendaftaran",
+  "onboardingPointEncrypted": "Relay hanya melihat teks tersandi",
+  "onboardingPointOpenSource": "Sumber terbuka, bisa Anda audit sendiri",
+  "onboardingReplay": "Tonton lagi pengenalan",
+  "@onboardingStepLabel": {
+    "description": "Accessibility label announcing the current tour page.",
+    "placeholders": {
+      "current": {
+        "type": "String",
+        "example": "1"
+      },
+      "total": {
+        "type": "String",
+        "example": "3"
+      }
+    }
+  },
   "sendHintActive": "Kirim pesan terenkripsi…",
   "sendHintInactive": "Tunggu sesi selesai terhubung…",
   "sendHintIdle": "Gabung ke ruang untuk mulai mengobrol…",

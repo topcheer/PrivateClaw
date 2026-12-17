@@ -93,6 +93,53 @@ class AppLocalizationsAr extends AppLocalizations {
   String get getPrivateClawButton => 'احصل على PrivateClaw لسطح المكتب';
 
   @override
+  String get onboardingSkip => 'تخطٍ';
+
+  @override
+  String get onboardingContinue => 'متابعة';
+
+  @override
+  String get onboardingGetStarted => 'ابدأ';
+
+  @override
+  String onboardingStepLabel(String current, String total) {
+    return 'الخطوة $current من $total';
+  }
+
+  @override
+  String get onboardingPage1Title => 'دردشة خاصة مع مساعدك الخاص';
+
+  @override
+  String get onboardingPage1Body =>
+      'Hearth Room هو عميل PrivateClaw على Mac. ينضم إلى غرفة مستضافة على حاسوبك أنت، لذا تصل رسائلك إلى مساعد تتحكم فيه.';
+
+  @override
+  String get onboardingPage2Title => 'انضم بدعوة تُستخدم مرة واحدة';
+
+  @override
+  String get onboardingPage2Body =>
+      'ينشئ تطبيق PrivateClaw المجاني للحاسوب الغرفة ويعرض رمز QR. امسحه بالكاميرا أو الصق رابط الدعوة.';
+
+  @override
+  String get onboardingPage3Title => 'بلا حساب. تشفير من طرف إلى طرف.';
+
+  @override
+  String get onboardingPage3Body =>
+      'تُشفَّر الرسائل على Mac ولا يمكن قراءتها إلا بواسطة مضيف الغرفة. يمرّر المرجّل النص المشفّر فقط.';
+
+  @override
+  String get onboardingPointNoAccount => 'بلا حساب ولا تسجيل';
+
+  @override
+  String get onboardingPointEncrypted => 'لا يرى المرجّل سوى النص المشفّر';
+
+  @override
+  String get onboardingPointOpenSource => 'مفتوح المصدر لتدققه بنفسك';
+
+  @override
+  String get onboardingReplay => 'شاهد المقدمة مرة أخرى';
+
+  @override
   String get sendHintActive => 'إرسال رسالة مشفرة…';
 
   @override

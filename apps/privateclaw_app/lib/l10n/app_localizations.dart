@@ -274,6 +274,90 @@ abstract class AppLocalizations {
   /// **'Get PrivateClaw for desktop'**
   String get getPrivateClawButton;
 
+  /// Text button that dismisses the first-launch tour.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingSkip;
+
+  /// Primary button that advances to the next tour page.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get onboardingContinue;
+
+  /// Primary button on the last tour page that opens the pairing screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get onboardingGetStarted;
+
+  /// Accessibility label announcing the current tour page.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String onboardingStepLabel(String current, String total);
+
+  /// Tour page 1 headline: what the app is.
+  ///
+  /// In en, this message translates to:
+  /// **'Private chat with your own assistant'**
+  String get onboardingPage1Title;
+
+  /// Tour page 1 body explaining the app in one sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'Hearth Room is the Mac client for PrivateClaw. It joins a room hosted on your own computer, so your messages reach an assistant you control.'**
+  String get onboardingPage1Body;
+
+  /// Tour page 2 headline: how to get into a room.
+  ///
+  /// In en, this message translates to:
+  /// **'Join with a one-time invite'**
+  String get onboardingPage2Title;
+
+  /// Tour page 2 body explaining where invites come from.
+  ///
+  /// In en, this message translates to:
+  /// **'The free PrivateClaw desktop app on your computer creates the room and shows a QR code. Scan it with your camera or paste the invite link.'**
+  String get onboardingPage2Body;
+
+  /// Tour page 3 headline: privacy.
+  ///
+  /// In en, this message translates to:
+  /// **'No account. Encrypted end to end.'**
+  String get onboardingPage3Title;
+
+  /// Tour page 3 body explaining end-to-end encryption.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages are encrypted on your Mac and only the room host can read them. The relay just forwards ciphertext.'**
+  String get onboardingPage3Body;
+
+  /// Tour page 3 key point.
+  ///
+  /// In en, this message translates to:
+  /// **'No account or sign-up'**
+  String get onboardingPointNoAccount;
+
+  /// Tour page 3 key point.
+  ///
+  /// In en, this message translates to:
+  /// **'The relay only ever sees ciphertext'**
+  String get onboardingPointEncrypted;
+
+  /// Tour page 3 key point.
+  ///
+  /// In en, this message translates to:
+  /// **'Open source, so you can audit it'**
+  String get onboardingPointOpenSource;
+
+  /// Text button in the first-run empty state that reopens the tour.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch the intro again'**
+  String get onboardingReplay;
+
   /// No description provided for @sendHintActive.
   ///
   /// In en, this message translates to:

@@ -30,6 +30,33 @@
   "emptyStateTitle": "Scanne deine erste Einladung",
   "emptyStateBody": "Räume werden von PrivateClaw auf deinem Computer erstellt. Führe dort /privateclaw aus und scanne dann den angezeigten Einmal-QR-Code oder füge den Einladungslink oben ein.",
   "getPrivateClawButton": "PrivateClaw für den Desktop holen",
+  "onboardingSkip": "Überspringen",
+  "onboardingContinue": "Weiter",
+  "onboardingGetStarted": "Los geht's",
+  "onboardingStepLabel": "Schritt {current} von {total}",
+  "onboardingPage1Title": "Privater Chat mit deinem eigenen Assistenten",
+  "onboardingPage1Body": "Hearth Room ist der Mac-Client für PrivateClaw. Er tritt einem Raum bei, der auf deinem eigenen Computer gehostet wird – deine Nachrichten erreichen also einen Assistenten, den du selbst kontrollierst.",
+  "onboardingPage2Title": "Mit einer Einmal-Einladung beitreten",
+  "onboardingPage2Body": "Die kostenlose PrivateClaw-Desktop-App auf deinem Computer erstellt den Raum und zeigt einen QR-Code. Scanne ihn mit der Kamera oder füge den Einladungslink ein.",
+  "onboardingPage3Title": "Kein Konto. Ende-zu-Ende-verschlüsselt.",
+  "onboardingPage3Body": "Nachrichten werden auf deinem Mac verschlüsselt und können nur vom Raum-Host gelesen werden. Das Relay leitet nur Chiffretext weiter.",
+  "onboardingPointNoAccount": "Kein Konto, keine Registrierung",
+  "onboardingPointEncrypted": "Das Relay sieht nur Chiffretext",
+  "onboardingPointOpenSource": "Quelloffen, damit du es selbst prüfen kannst",
+  "onboardingReplay": "Einführung noch einmal ansehen",
+  "@onboardingStepLabel": {
+    "description": "Accessibility label announcing the current tour page.",
+    "placeholders": {
+      "current": {
+        "type": "String",
+        "example": "1"
+      },
+      "total": {
+        "type": "String",
+        "example": "3"
+      }
+    }
+  },
   "sendHintActive": "Verschlüsselte Nachricht senden…",
   "sendHintInactive": "Warten Sie, bis die Sitzung verbunden ist…",
   "sendHintIdle": "Tritt einem Raum bei, um zu chatten…",

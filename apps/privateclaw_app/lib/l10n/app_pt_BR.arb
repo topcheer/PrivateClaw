@@ -30,6 +30,33 @@
   "emptyStateTitle": "Escaneie seu primeiro convite",
   "emptyStateBody": "As salas são criadas pelo PrivateClaw no seu computador. Execute /privateclaw lá e escaneie o código QR de uso único exibido, ou cole o link de convite acima.",
   "getPrivateClawButton": "Obter PrivateClaw para desktop",
+  "onboardingSkip": "Pular",
+  "onboardingContinue": "Continuar",
+  "onboardingGetStarted": "Começar",
+  "onboardingStepLabel": "Etapa {current} de {total}",
+  "onboardingPage1Title": "Conversa privada com o seu próprio assistente",
+  "onboardingPage1Body": "O Hearth Room é o cliente do PrivateClaw para Mac. Ele entra em uma sala hospedada no seu próprio computador, então suas mensagens chegam a um assistente que você controla.",
+  "onboardingPage2Title": "Entre com um convite de uso único",
+  "onboardingPage2Body": "O aplicativo gratuito PrivateClaw no seu computador cria a sala e mostra um código QR. Escaneie com a câmera ou cole o link do convite.",
+  "onboardingPage3Title": "Sem conta. Criptografia de ponta a ponta.",
+  "onboardingPage3Body": "As mensagens são criptografadas no seu Mac e só o anfitrião da sala pode lê-las. O relé apenas encaminha texto criptografado.",
+  "onboardingPointNoAccount": "Sem conta nem cadastro",
+  "onboardingPointEncrypted": "O relé só vê texto criptografado",
+  "onboardingPointOpenSource": "Código aberto, para você auditar",
+  "onboardingReplay": "Ver a introdução de novo",
+  "@onboardingStepLabel": {
+    "description": "Accessibility label announcing the current tour page.",
+    "placeholders": {
+      "current": {
+        "type": "String",
+        "example": "1"
+      },
+      "total": {
+        "type": "String",
+        "example": "3"
+      }
+    }
+  },
   "sendHintActive": "Enviar mensagem criptografada…",
   "sendHintInactive": "Aguarde a sessão terminar de se conectar…",
   "sendHintIdle": "Entre em uma sala para começar a conversar…",

@@ -94,6 +94,54 @@ class AppLocalizationsVi extends AppLocalizations {
   String get getPrivateClawButton => 'Tải PrivateClaw cho máy tính';
 
   @override
+  String get onboardingSkip => 'Bỏ qua';
+
+  @override
+  String get onboardingContinue => 'Tiếp tục';
+
+  @override
+  String get onboardingGetStarted => 'Bắt đầu';
+
+  @override
+  String onboardingStepLabel(String current, String total) {
+    return 'Bước $current / $total';
+  }
+
+  @override
+  String get onboardingPage1Title =>
+      'Trò chuyện riêng tư với trợ lý của chính bạn';
+
+  @override
+  String get onboardingPage1Body =>
+      'Hearth Room là ứng dụng Mac của PrivateClaw. Ứng dụng tham gia phòng được chạy ngay trên máy của bạn, nên tin nhắn chỉ đến trợ lý do bạn kiểm soát.';
+
+  @override
+  String get onboardingPage2Title => 'Tham gia bằng lời mời dùng một lần';
+
+  @override
+  String get onboardingPage2Body =>
+      'Ứng dụng PrivateClaw miễn phí trên máy tính sẽ tạo phòng và hiển thị mã QR. Quét bằng camera hoặc dán liên kết mời.';
+
+  @override
+  String get onboardingPage3Title => 'Không cần tài khoản. Mã hóa đầu cuối.';
+
+  @override
+  String get onboardingPage3Body =>
+      'Tin nhắn được mã hóa trên Mac của bạn và chỉ máy chủ phòng mới đọc được. Relay chỉ chuyển tiếp bản mã.';
+
+  @override
+  String get onboardingPointNoAccount => 'Không tài khoản, không đăng ký';
+
+  @override
+  String get onboardingPointEncrypted => 'Relay chỉ thấy bản mã';
+
+  @override
+  String get onboardingPointOpenSource => 'Mã nguồn mở để bạn tự kiểm tra';
+
+  @override
+  String get onboardingReplay => 'Xem lại phần giới thiệu';
+
+  @override
   String get sendHintActive => 'Gửi tin nhắn được mã hóa…';
 
   @override

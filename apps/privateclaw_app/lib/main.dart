@@ -40,6 +40,7 @@ import 'widgets/common_emoji_sheet.dart';
 import 'widgets/composer_attachment_preview.dart';
 import 'widgets/composer_photo_tile.dart';
 import 'widgets/composer_submit_shortcuts.dart';
+import 'widgets/first_run_onboarding.dart';
 import 'widgets/fullscreen_composer_page.dart';
 import 'widgets/invite_scanner_sheet.dart';
 import 'widgets/privateclaw_avatar.dart';
@@ -306,6 +307,10 @@ class _PrivateClawHomePageState extends State<PrivateClawHomePage>
   bool _requestNotificationPermissionThisSession = true;
   bool _isPairingPanelCollapsed = false;
   bool _hasConnectedSession = false;
+
+  /// True while the first-launch tour covers the pairing screen. Persisted
+  /// separately from sessions so it never comes back once finished/skipped.
+  bool _showFirstRunOnboarding = false;
   int _attachmentCounter = 0;
   PrivateClawIdentity? _identity;
   Timer? _sessionExpiryRefreshTimer;
@@ -1223,11 +1228,13 @@ class _PrivateClawHomePageState extends State<PrivateClawHomePage>
       return;
     }
     if (record == null) {
+      await _maybeShowFirstRunOnboarding();
       return;
     }
     if (record.invite.expiresAt.isBefore(privateClawCurrentTimeResolver())) {
       await _activeSessionStore.remove(record.invite.sessionId);
       await _refreshSavedSessionRecords();
+      await _maybeShowFirstRunOnboarding();
       return;
     }
 
@@ -2977,6 +2984,9 @@ class _PrivateClawHomePageState extends State<PrivateClawHomePage>
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context)!;
+    if (_showFirstRunOnboarding) {
+      return _buildFirstRunOnboardingScaffold();
+    }
     final double keyboardInset = MediaQuery.viewInsetsOf(context).bottom;
     final double emojiPanelHeight = _isEmojiPickerVisible
         ? (keyboardInset > 0 ? keyboardInset : _lastKeyboardInsetHeight)
@@ -3038,6 +3048,28 @@ class _PrivateClawHomePageState extends State<PrivateClawHomePage>
               if (_isRecordingVoice) _buildVoiceRecordingOverlay(context, l10n),
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  /// The first-launch tour replaces the pairing screen entirely (rather than
+  /// covering it), so nothing underneath is focusable or read by VoiceOver.
+  Widget _buildFirstRunOnboardingScaffold() {
+    return Scaffold(
+      resizeToAvoidBottomInset: false,
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        centerTitle: true,
+        title: const PrivateClawAppBarIcon(),
+      ),
+      body: SafeArea(
+        bottom: false,
+        child: FirstRunOnboarding(
+          onFinished: _finishFirstRunOnboarding,
+          onOpenWebsite: () {
+            unawaited(_openPrivateClawWebsite());
+          },
         ),
       ),
     );
@@ -4567,6 +4599,53 @@ class _PrivateClawHomePageState extends State<PrivateClawHomePage>
     );
   }
 
+  Future<void> _maybeShowFirstRunOnboarding() async {
+    if (_isPreviewMode ||
+        _client != null ||
+        _hasSessionSetup ||
+        _debugPendingInvite != null ||
+        _showFirstRunOnboarding) {
+      return;
+    }
+    bool completed = true;
+    try {
+      completed = await _appPreferences.flag(
+        PrivateClawAppPreferences.firstRunOnboardingCompletedKey,
+      );
+    } catch (error, stackTrace) {
+      debugPrint('[privateclaw-app] failed to read preferences: $error');
+      debugPrintStack(stackTrace: stackTrace);
+    }
+    if (!mounted || completed || _client != null || _hasSessionSetup) {
+      return;
+    }
+    setState(() => _showFirstRunOnboarding = true);
+  }
+
+  Future<void> _finishFirstRunOnboarding() async {
+    if (!_showFirstRunOnboarding) {
+      return;
+    }
+    // Persist first so an interrupted tour never comes back every launch.
+    try {
+      await _appPreferences.setFlag(
+        PrivateClawAppPreferences.firstRunOnboardingCompletedKey,
+        true,
+      );
+    } catch (error, stackTrace) {
+      debugPrint('[privateclaw-app] failed to persist preferences: $error');
+      debugPrintStack(stackTrace: stackTrace);
+    }
+    if (!mounted) {
+      return;
+    }
+    setState(() => _showFirstRunOnboarding = false);
+  }
+
+  void _replayFirstRunOnboarding() {
+    setState(() => _showFirstRunOnboarding = true);
+  }
+
   Future<bool> _shouldShowNotificationExplainer() async {
     if (!privateClawNotificationsExplainerEnabled()) {
       return false;
@@ -4663,6 +4742,13 @@ class _PrivateClawHomePageState extends State<PrivateClawHomePage>
               },
               icon: const Icon(Icons.open_in_new, size: 18),
               label: Text(l10n.getPrivateClawButton),
+            ),
+            const SizedBox(height: 4),
+            TextButton.icon(
+              key: const ValueKey<String>('empty-state-replay-intro'),
+              onPressed: _replayFirstRunOnboarding,
+              icon: const Icon(Icons.play_arrow_rounded, size: 18),
+              label: Text(l10n.onboardingReplay),
             ),
           ],
         ),

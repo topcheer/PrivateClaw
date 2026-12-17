@@ -94,6 +94,55 @@ class AppLocalizationsEs extends AppLocalizations {
   String get getPrivateClawButton => 'Obtener PrivateClaw para escritorio';
 
   @override
+  String get onboardingSkip => 'Omitir';
+
+  @override
+  String get onboardingContinue => 'Continuar';
+
+  @override
+  String get onboardingGetStarted => 'Empezar';
+
+  @override
+  String onboardingStepLabel(String current, String total) {
+    return 'Paso $current de $total';
+  }
+
+  @override
+  String get onboardingPage1Title => 'Chat privado con tu propio asistente';
+
+  @override
+  String get onboardingPage1Body =>
+      'Hearth Room es el cliente de PrivateClaw para Mac. Se une a una sala alojada en tu propio ordenador, así que tus mensajes llegan a un asistente que tú controlas.';
+
+  @override
+  String get onboardingPage2Title => 'Únete con una invitación de un solo uso';
+
+  @override
+  String get onboardingPage2Body =>
+      'La app de escritorio gratuita de PrivateClaw en tu ordenador crea la sala y muestra un código QR. Escanéalo con la cámara o pega el enlace de invitación.';
+
+  @override
+  String get onboardingPage3Title =>
+      'Sin cuenta. Cifrado de extremo a extremo.';
+
+  @override
+  String get onboardingPage3Body =>
+      'Los mensajes se cifran en tu Mac y solo el anfitrión de la sala puede leerlos. El relé solo reenvía texto cifrado.';
+
+  @override
+  String get onboardingPointNoAccount => 'Sin cuenta ni registro';
+
+  @override
+  String get onboardingPointEncrypted => 'El relé solo ve texto cifrado';
+
+  @override
+  String get onboardingPointOpenSource =>
+      'Código abierto: puedes auditarlo tú mismo';
+
+  @override
+  String get onboardingReplay => 'Ver la introducción de nuevo';
+
+  @override
   String get sendHintActive => 'Enviar un mensaje cifrado…';
 
   @override

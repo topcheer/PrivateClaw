@@ -46,7 +46,11 @@ class _InMemoryActiveSessionStore extends PrivateClawActiveSessionStore {
 }
 
 class _InMemoryPreferences extends PrivateClawAppPreferences {
-  final Map<String, bool> flags = <String, bool>{};
+  // The join tests start from the pairing screen, so the first-launch tour
+  // counts as already completed here.
+  final Map<String, bool> flags = <String, bool>{
+    PrivateClawAppPreferences.firstRunOnboardingCompletedKey: true,
+  };
 
   @override
   Future<bool> flag(String key) async => flags[key] == true;

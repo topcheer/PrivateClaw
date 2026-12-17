@@ -30,6 +30,33 @@
   "emptyStateTitle": "امسح دعوتك الأولى",
   "emptyStateBody": "يُنشئ PrivateClaw الغرف على حاسوبك. شغّل /privateclaw هناك، ثم امسح رمز QR لمرة واحدة الذي يعرضه، أو الصق رابط الدعوة في الأعلى.",
   "getPrivateClawButton": "احصل على PrivateClaw لسطح المكتب",
+  "onboardingSkip": "تخطٍ",
+  "onboardingContinue": "متابعة",
+  "onboardingGetStarted": "ابدأ",
+  "onboardingStepLabel": "الخطوة {current} من {total}",
+  "onboardingPage1Title": "دردشة خاصة مع مساعدك الخاص",
+  "onboardingPage1Body": "Hearth Room هو عميل PrivateClaw على Mac. ينضم إلى غرفة مستضافة على حاسوبك أنت، لذا تصل رسائلك إلى مساعد تتحكم فيه.",
+  "onboardingPage2Title": "انضم بدعوة تُستخدم مرة واحدة",
+  "onboardingPage2Body": "ينشئ تطبيق PrivateClaw المجاني للحاسوب الغرفة ويعرض رمز QR. امسحه بالكاميرا أو الصق رابط الدعوة.",
+  "onboardingPage3Title": "بلا حساب. تشفير من طرف إلى طرف.",
+  "onboardingPage3Body": "تُشفَّر الرسائل على Mac ولا يمكن قراءتها إلا بواسطة مضيف الغرفة. يمرّر المرجّل النص المشفّر فقط.",
+  "onboardingPointNoAccount": "بلا حساب ولا تسجيل",
+  "onboardingPointEncrypted": "لا يرى المرجّل سوى النص المشفّر",
+  "onboardingPointOpenSource": "مفتوح المصدر لتدققه بنفسك",
+  "onboardingReplay": "شاهد المقدمة مرة أخرى",
+  "@onboardingStepLabel": {
+    "description": "Accessibility label announcing the current tour page.",
+    "placeholders": {
+      "current": {
+        "type": "String",
+        "example": "1"
+      },
+      "total": {
+        "type": "String",
+        "example": "3"
+      }
+    }
+  },
   "sendHintActive": "إرسال رسالة مشفرة…",
   "sendHintInactive": "انتظر حتى يكتمل اتصال الجلسة…",
   "sendHintIdle": "انضم إلى غرفة لبدء الدردشة…",

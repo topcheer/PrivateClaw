@@ -58,6 +58,72 @@
   "@getPrivateClawButton": {
     "description": "Button in the first-run empty state that opens the PrivateClaw website."
   },
+  "onboardingSkip": "Skip",
+  "@onboardingSkip": {
+    "description": "Text button that dismisses the first-launch tour."
+  },
+  "onboardingContinue": "Continue",
+  "@onboardingContinue": {
+    "description": "Primary button that advances to the next tour page."
+  },
+  "onboardingGetStarted": "Get started",
+  "@onboardingGetStarted": {
+    "description": "Primary button on the last tour page that opens the pairing screen."
+  },
+  "onboardingStepLabel": "Step {current} of {total}",
+  "@onboardingStepLabel": {
+    "description": "Accessibility label announcing the current tour page.",
+    "placeholders": {
+      "current": {
+        "type": "String",
+        "example": "1"
+      },
+      "total": {
+        "type": "String",
+        "example": "3"
+      }
+    }
+  },
+  "onboardingPage1Title": "Private chat with your own assistant",
+  "@onboardingPage1Title": {
+    "description": "Tour page 1 headline: what the app is."
+  },
+  "onboardingPage1Body": "Hearth Room is the Mac client for PrivateClaw. It joins a room hosted on your own computer, so your messages reach an assistant you control.",
+  "@onboardingPage1Body": {
+    "description": "Tour page 1 body explaining the app in one sentence."
+  },
+  "onboardingPage2Title": "Join with a one-time invite",
+  "@onboardingPage2Title": {
+    "description": "Tour page 2 headline: how to get into a room."
+  },
+  "onboardingPage2Body": "The free PrivateClaw desktop app on your computer creates the room and shows a QR code. Scan it with your camera or paste the invite link.",
+  "@onboardingPage2Body": {
+    "description": "Tour page 2 body explaining where invites come from."
+  },
+  "onboardingPage3Title": "No account. Encrypted end to end.",
+  "@onboardingPage3Title": {
+    "description": "Tour page 3 headline: privacy."
+  },
+  "onboardingPage3Body": "Messages are encrypted on your Mac and only the room host can read them. The relay just forwards ciphertext.",
+  "@onboardingPage3Body": {
+    "description": "Tour page 3 body explaining end-to-end encryption."
+  },
+  "onboardingPointNoAccount": "No account or sign-up",
+  "@onboardingPointNoAccount": {
+    "description": "Tour page 3 key point."
+  },
+  "onboardingPointEncrypted": "The relay only ever sees ciphertext",
+  "@onboardingPointEncrypted": {
+    "description": "Tour page 3 key point."
+  },
+  "onboardingPointOpenSource": "Open source, so you can audit it",
+  "@onboardingPointOpenSource": {
+    "description": "Tour page 3 key point."
+  },
+  "onboardingReplay": "Watch the intro again",
+  "@onboardingReplay": {
+    "description": "Text button in the first-run empty state that reopens the tour."
+  },
   "sendHintActive": "Send an encrypted message…",
   "sendHintInactive": "Wait for the session to finish connecting…",
   "sendHintIdle": "Join a room to start chatting…",

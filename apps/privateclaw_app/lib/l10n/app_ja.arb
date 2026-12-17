@@ -30,6 +30,33 @@
   "emptyStateTitle": "最初の招待をスキャンしよう",
   "emptyStateBody": "部屋はコンピューター上の PrivateClaw で作成します。そこで /privateclaw を実行し、表示されるワンタイム QR コードをスキャンするか、上に招待リンクを貼り付けてください。",
   "getPrivateClawButton": "デスクトップ版 PrivateClaw を入手",
+  "onboardingSkip": "スキップ",
+  "onboardingContinue": "次へ",
+  "onboardingGetStarted": "始める",
+  "onboardingStepLabel": "ステップ {current} / {total}",
+  "onboardingPage1Title": "自分専用のアシスタントと、プライベートにチャット",
+  "onboardingPage1Body": "Hearth Room は PrivateClaw の Mac クライアントです。あなたのコンピュータ上でホストされるルームに参加するため、メッセージは自分で管理するアシスタントに届きます。",
+  "onboardingPage2Title": "使い切りの招待で参加",
+  "onboardingPage2Body": "コンピュータ上の無料 PrivateClaw デスクトップアプリがルームを作成し、QR コードを表示します。カメラでスキャンするか、招待リンクを貼り付けてください。",
+  "onboardingPage3Title": "アカウント不要。エンドツーエンドで暗号化。",
+  "onboardingPage3Body": "メッセージは Mac 上で暗号化され、ルームのホストだけが読めます。リレーは暗号文を転送するだけです。",
+  "onboardingPointNoAccount": "アカウント登録は不要",
+  "onboardingPointEncrypted": "リレーには暗号文しか見えない",
+  "onboardingPointOpenSource": "オープンソースなので自分で監査できる",
+  "onboardingReplay": "紹介をもう一度見る",
+  "@onboardingStepLabel": {
+    "description": "Accessibility label announcing the current tour page.",
+    "placeholders": {
+      "current": {
+        "type": "String",
+        "example": "1"
+      },
+      "total": {
+        "type": "String",
+        "example": "3"
+      }
+    }
+  },
   "sendHintActive": "暗号化メッセージを送信…",
   "sendHintInactive": "セッション接続の完了を待っています…",
   "sendHintIdle": "部屋に参加するとチャットを始められます…",

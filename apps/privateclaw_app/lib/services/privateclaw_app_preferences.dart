@@ -13,6 +13,10 @@ class PrivateClawAppPreferences {
   static const String notificationExplainerShownKey =
       'notification_explainer_shown';
 
+  /// Set once the first-launch tour has been finished or skipped.
+  static const String firstRunOnboardingCompletedKey =
+      'first_run_onboarding_completed';
+
   Future<Map<String, dynamic>> _load() async {
     final File file = await _preferencesFile();
     if (!await file.exists()) {

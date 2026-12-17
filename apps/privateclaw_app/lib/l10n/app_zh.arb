@@ -34,6 +34,33 @@
   "emptyStateTitle": "扫描你的第一个邀请",
   "emptyStateBody": "房间由电脑上的 PrivateClaw 创建。在那里运行 /privateclaw，扫描它显示的一次性二维码，或把邀请链接粘贴到上方。",
   "getPrivateClawButton": "获取电脑版 PrivateClaw",
+  "onboardingSkip": "跳过",
+  "onboardingContinue": "继续",
+  "onboardingGetStarted": "开始使用",
+  "onboardingStepLabel": "第 {current} 步，共 {total} 步",
+  "onboardingPage1Title": "与你自己的助手私密聊天",
+  "onboardingPage1Body": "Hearth Room 是 PrivateClaw 的 Mac 客户端。它加入的是托管在你自己电脑上的房间，消息只会发给你自己掌控的助手。",
+  "onboardingPage2Title": "用一次性邀请加入",
+  "onboardingPage2Body": "电脑上免费的 PrivateClaw 桌面端会创建房间并显示二维码。用摄像头扫描，或粘贴邀请链接即可。",
+  "onboardingPage3Title": "无需账号，端到端加密。",
+  "onboardingPage3Body": "消息在你的 Mac 上加密，只有房间主机才能解密阅读，中继只负责转发密文。",
+  "onboardingPointNoAccount": "无需账号，无需注册",
+  "onboardingPointEncrypted": "中继只能看到密文",
+  "onboardingPointOpenSource": "开源，可自行审计",
+  "onboardingReplay": "再看一遍介绍",
+  "@onboardingStepLabel": {
+    "description": "Accessibility label announcing the current tour page.",
+    "placeholders": {
+      "current": {
+        "type": "String",
+        "example": "1"
+      },
+      "total": {
+        "type": "String",
+        "example": "3"
+      }
+    }
+  },
   "sendHintActive": "发送加密消息…",
   "sendHintInactive": "等待会话完成连接…",
   "sendHintIdle": "加入房间后即可开始聊天…",

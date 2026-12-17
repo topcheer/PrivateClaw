@@ -30,6 +30,33 @@
   "emptyStateTitle": "Quét lời mời đầu tiên",
   "emptyStateBody": "Phòng được tạo bởi PrivateClaw trên máy tính của bạn. Chạy /privateclaw ở đó rồi quét mã QR dùng một lần được hiển thị, hoặc dán liên kết mời ở trên.",
   "getPrivateClawButton": "Tải PrivateClaw cho máy tính",
+  "onboardingSkip": "Bỏ qua",
+  "onboardingContinue": "Tiếp tục",
+  "onboardingGetStarted": "Bắt đầu",
+  "onboardingStepLabel": "Bước {current} / {total}",
+  "onboardingPage1Title": "Trò chuyện riêng tư với trợ lý của chính bạn",
+  "onboardingPage1Body": "Hearth Room là ứng dụng Mac của PrivateClaw. Ứng dụng tham gia phòng được chạy ngay trên máy của bạn, nên tin nhắn chỉ đến trợ lý do bạn kiểm soát.",
+  "onboardingPage2Title": "Tham gia bằng lời mời dùng một lần",
+  "onboardingPage2Body": "Ứng dụng PrivateClaw miễn phí trên máy tính sẽ tạo phòng và hiển thị mã QR. Quét bằng camera hoặc dán liên kết mời.",
+  "onboardingPage3Title": "Không cần tài khoản. Mã hóa đầu cuối.",
+  "onboardingPage3Body": "Tin nhắn được mã hóa trên Mac của bạn và chỉ máy chủ phòng mới đọc được. Relay chỉ chuyển tiếp bản mã.",
+  "onboardingPointNoAccount": "Không tài khoản, không đăng ký",
+  "onboardingPointEncrypted": "Relay chỉ thấy bản mã",
+  "onboardingPointOpenSource": "Mã nguồn mở để bạn tự kiểm tra",
+  "onboardingReplay": "Xem lại phần giới thiệu",
+  "@onboardingStepLabel": {
+    "description": "Accessibility label announcing the current tour page.",
+    "placeholders": {
+      "current": {
+        "type": "String",
+        "example": "1"
+      },
+      "total": {
+        "type": "String",
+        "example": "3"
+      }
+    }
+  },
   "sendHintActive": "Gửi tin nhắn được mã hóa…",
   "sendHintInactive": "Chờ phiên hoàn tất kết nối…",
   "sendHintIdle": "Tham gia phòng để bắt đầu trò chuyện…",

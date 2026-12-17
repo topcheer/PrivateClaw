@@ -90,6 +90,52 @@ class AppLocalizationsZh extends AppLocalizations {
   String get getPrivateClawButton => '获取电脑版 PrivateClaw';
 
   @override
+  String get onboardingSkip => '跳过';
+
+  @override
+  String get onboardingContinue => '继续';
+
+  @override
+  String get onboardingGetStarted => '开始使用';
+
+  @override
+  String onboardingStepLabel(String current, String total) {
+    return '第 $current 步，共 $total 步';
+  }
+
+  @override
+  String get onboardingPage1Title => '与你自己的助手私密聊天';
+
+  @override
+  String get onboardingPage1Body =>
+      'Hearth Room 是 PrivateClaw 的 Mac 客户端。它加入的是托管在你自己电脑上的房间，消息只会发给你自己掌控的助手。';
+
+  @override
+  String get onboardingPage2Title => '用一次性邀请加入';
+
+  @override
+  String get onboardingPage2Body =>
+      '电脑上免费的 PrivateClaw 桌面端会创建房间并显示二维码。用摄像头扫描，或粘贴邀请链接即可。';
+
+  @override
+  String get onboardingPage3Title => '无需账号，端到端加密。';
+
+  @override
+  String get onboardingPage3Body => '消息在你的 Mac 上加密，只有房间主机才能解密阅读，中继只负责转发密文。';
+
+  @override
+  String get onboardingPointNoAccount => '无需账号，无需注册';
+
+  @override
+  String get onboardingPointEncrypted => '中继只能看到密文';
+
+  @override
+  String get onboardingPointOpenSource => '开源，可自行审计';
+
+  @override
+  String get onboardingReplay => '再看一遍介绍';
+
+  @override
   String get sendHintActive => '发送加密消息…';
 
   @override
@@ -517,6 +563,52 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get getPrivateClawButton => '取得電腦版 PrivateClaw';
+
+  @override
+  String get onboardingSkip => '略過';
+
+  @override
+  String get onboardingContinue => '繼續';
+
+  @override
+  String get onboardingGetStarted => '開始使用';
+
+  @override
+  String onboardingStepLabel(String current, String total) {
+    return '第 $current 步，共 $total 步';
+  }
+
+  @override
+  String get onboardingPage1Title => '與你自己的助理私密聊天';
+
+  @override
+  String get onboardingPage1Body =>
+      'Hearth Room 是 PrivateClaw 的 Mac 用戶端。它加入的是託管在你自己電腦上的房間，訊息只會傳給你自己掌控的助理。';
+
+  @override
+  String get onboardingPage2Title => '用一次性邀請加入';
+
+  @override
+  String get onboardingPage2Body =>
+      '電腦上免費的 PrivateClaw 桌面版會建立房間並顯示 QR 碼。用相機掃描，或貼上邀請連結即可。';
+
+  @override
+  String get onboardingPage3Title => '無需帳號，端對端加密。';
+
+  @override
+  String get onboardingPage3Body => '訊息在你的 Mac 上加密，只有房間主機才能解密閱讀，中繼只負責轉發密文。';
+
+  @override
+  String get onboardingPointNoAccount => '無需帳號，無需註冊';
+
+  @override
+  String get onboardingPointEncrypted => '中繼只能看到密文';
+
+  @override
+  String get onboardingPointOpenSource => '開源，可自行稽核';
+
+  @override
+  String get onboardingReplay => '再看一次介紹';
 
   @override
   String get sendHintActive => '傳送加密訊息…';

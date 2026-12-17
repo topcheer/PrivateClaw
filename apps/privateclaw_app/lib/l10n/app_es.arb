@@ -30,6 +30,33 @@
   "emptyStateTitle": "Escanea tu primera invitación",
   "emptyStateBody": "Las salas se crean con PrivateClaw en tu ordenador. Ejecuta /privateclaw ahí y escanea el código QR de un solo uso que muestra, o pega arriba el enlace de invitación.",
   "getPrivateClawButton": "Obtener PrivateClaw para escritorio",
+  "onboardingSkip": "Omitir",
+  "onboardingContinue": "Continuar",
+  "onboardingGetStarted": "Empezar",
+  "onboardingStepLabel": "Paso {current} de {total}",
+  "onboardingPage1Title": "Chat privado con tu propio asistente",
+  "onboardingPage1Body": "Hearth Room es el cliente de PrivateClaw para Mac. Se une a una sala alojada en tu propio ordenador, así que tus mensajes llegan a un asistente que tú controlas.",
+  "onboardingPage2Title": "Únete con una invitación de un solo uso",
+  "onboardingPage2Body": "La app de escritorio gratuita de PrivateClaw en tu ordenador crea la sala y muestra un código QR. Escanéalo con la cámara o pega el enlace de invitación.",
+  "onboardingPage3Title": "Sin cuenta. Cifrado de extremo a extremo.",
+  "onboardingPage3Body": "Los mensajes se cifran en tu Mac y solo el anfitrión de la sala puede leerlos. El relé solo reenvía texto cifrado.",
+  "onboardingPointNoAccount": "Sin cuenta ni registro",
+  "onboardingPointEncrypted": "El relé solo ve texto cifrado",
+  "onboardingPointOpenSource": "Código abierto: puedes auditarlo tú mismo",
+  "onboardingReplay": "Ver la introducción de nuevo",
+  "@onboardingStepLabel": {
+    "description": "Accessibility label announcing the current tour page.",
+    "placeholders": {
+      "current": {
+        "type": "String",
+        "example": "1"
+      },
+      "total": {
+        "type": "String",
+        "example": "3"
+      }
+    }
+  },
   "sendHintActive": "Enviar un mensaje cifrado…",
   "sendHintInactive": "Espera a que la sesión termine de conectarse…",
   "sendHintIdle": "Únete a una sala para empezar a chatear…",

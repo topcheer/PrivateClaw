@@ -94,6 +94,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String get getPrivateClawButton => 'Get PrivateClaw for desktop';
 
   @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingContinue => 'Continue';
+
+  @override
+  String get onboardingGetStarted => 'Get started';
+
+  @override
+  String onboardingStepLabel(String current, String total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get onboardingPage1Title => 'Private chat with your own assistant';
+
+  @override
+  String get onboardingPage1Body =>
+      'Hearth Room is the Mac client for PrivateClaw. It joins a room hosted on your own computer, so your messages reach an assistant you control.';
+
+  @override
+  String get onboardingPage2Title => 'Join with a one-time invite';
+
+  @override
+  String get onboardingPage2Body =>
+      'The free PrivateClaw desktop app on your computer creates the room and shows a QR code. Scan it with your camera or paste the invite link.';
+
+  @override
+  String get onboardingPage3Title => 'No account. Encrypted end to end.';
+
+  @override
+  String get onboardingPage3Body =>
+      'Messages are encrypted on your Mac and only the room host can read them. The relay just forwards ciphertext.';
+
+  @override
+  String get onboardingPointNoAccount => 'No account or sign-up';
+
+  @override
+  String get onboardingPointEncrypted => 'The relay only ever sees ciphertext';
+
+  @override
+  String get onboardingPointOpenSource => 'Open source, so you can audit it';
+
+  @override
+  String get onboardingReplay => 'Watch the intro again';
+
+  @override
   String get sendHintActive => 'Send an encrypted message…';
 
   @override

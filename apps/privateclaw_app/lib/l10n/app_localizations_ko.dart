@@ -91,6 +91,53 @@ class AppLocalizationsKo extends AppLocalizations {
   String get getPrivateClawButton => '데스크톱용 PrivateClaw 받기';
 
   @override
+  String get onboardingSkip => '건너뛰기';
+
+  @override
+  String get onboardingContinue => '계속';
+
+  @override
+  String get onboardingGetStarted => '시작하기';
+
+  @override
+  String onboardingStepLabel(String current, String total) {
+    return '$total단계 중 $current단계';
+  }
+
+  @override
+  String get onboardingPage1Title => '나만의 어시스턴트와 비공개 채팅';
+
+  @override
+  String get onboardingPage1Body =>
+      'Hearth Room은 PrivateClaw의 Mac 클라이언트입니다. 내 컴퓨터에서 호스팅되는 방에 참여하므로 메시지는 내가 관리하는 어시스턴트에게만 전달됩니다.';
+
+  @override
+  String get onboardingPage2Title => '일회용 초대로 참여하기';
+
+  @override
+  String get onboardingPage2Body =>
+      '컴퓨터의 무료 PrivateClaw 데스크톱 앱이 방을 만들고 QR 코드를 보여줍니다. 카메라로 스캔하거나 초대 링크를 붙여넣으세요.';
+
+  @override
+  String get onboardingPage3Title => '계정 불필요. 종단 간 암호화.';
+
+  @override
+  String get onboardingPage3Body =>
+      '메시지는 Mac에서 암호화되며 방 호스트만 읽을 수 있습니다. 릴레이는 암호문만 전달합니다.';
+
+  @override
+  String get onboardingPointNoAccount => '계정도 가입도 필요 없음';
+
+  @override
+  String get onboardingPointEncrypted => '릴레이는 암호문만 봄';
+
+  @override
+  String get onboardingPointOpenSource => '오픈소스라 직접 감사 가능';
+
+  @override
+  String get onboardingReplay => '소개 다시 보기';
+
+  @override
   String get sendHintActive => '암호화된 메시지 보내기…';
 
   @override

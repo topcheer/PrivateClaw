@@ -8,25 +8,25 @@ No account, sign-up, subscription, or third-party login is involved. Messages ar
 
 HOW TO TEST - READY-TO-USE INVITES (attached)
 Attached to this submission: hearth-app-review-pairing-0.1.22.zip, containing two invites, each as text and as a QR image:
-- direct-pairing.txt / direct-pairing-qr.png  (one-to-one room, the default flow)
-- group-pairing.txt / group-pairing-qr.png    (group room; scan it on two devices or installs to see shared-room behaviour)
+- direct-pairing.txt / direct-pairing-qr.png  (one-to-one room, default flow)
+- group-pairing.txt / group-pairing-qr.png    (group room; scan on two devices to see shared-room behaviour)
 In the Mac app, open the saved QR image (or paste the invite text). The invites are valid until 2026-12-24. If a session nears expiry during review, use the in-app renew control or send /renew-session.
-Both rooms are hosted on an isolated, sandboxed review host running only an automated echo bot (no AI, no tools, no access to any computer). Whatever you send (text, photo, voice note, file) is echoed back, confirming end-to-end delivery both ways.
+Both rooms are hosted on an isolated, sandboxed Linux machine running a real OpenClaw assistant (GLM model) with coding tools that act only inside that sandbox - it has no access to any other computer or data. Ask it about Hearth Room or PrivateClaw, send photos/voice notes/files, or ask it to run a command.
 
 Direct invite URI:
-privateclaw://connect?payload=eyJ2ZXJzaW9uIjoxLCJzZXNzaW9uSWQiOiJkMTg0MDk4Yy1kNGIyLTQyZGEtYTYyNS1hMjI5YmY1MjcwNzkiLCJzZXNzaW9uS2V5Ijoid0tuMmtQcEFWOHBkWkJfSXdRNm1FS05FNTNuc1R3VXhJdUhzaVp3R2ZCdyIsImFwcFdzVXJsIjoid3NzOi8vcmVsYXkucHJpdmF0ZWNsYXcudXMvd3MvYXBwP3Nlc3Npb25JZD1kMTg0MDk4Yy1kNGIyLTQyZGEtYTYyNS1hMjI5YmY1MjcwNzkiLCJleHBpcmVzQXQiOiIyMDI2LTEyLTI0VDAyOjI2OjQyLjc0MFoiLCJwcm92aWRlckxhYmVsIjoiUHJpdmF0ZUNsYXciLCJyZWxheUxhYmVsIjoicmVsYXkucHJpdmF0ZWNsYXcudXMifQ
+privateclaw://connect?payload=eyJ2ZXJzaW9uIjoxLCJzZXNzaW9uSWQiOiIzZmE3OTYyMi03NGFiLTRhNWEtYmY3NC02YzJkNjZhNzM2ZTEiLCJzZXNzaW9uS2V5IjoiX1FybjZnTXNULVR5eWJhX3J6VjBNcE8wTElNNVpSSVpIMktLMldGVUNxVSIsImFwcFdzVXJsIjoid3NzOi8vcmVsYXkucHJpdmF0ZWNsYXcudXMvd3MvYXBwP3Nlc3Npb25JZD0zZmE3OTYyMi03NGFiLTRhNWEtYmY3NC02YzJkNjZhNzM2ZTEiLCJleHBpcmVzQXQiOiIyMDI2LTEyLTI0VDAzOjA2OjQ1Ljg4MVoiLCJwcm92aWRlckxhYmVsIjoiUHJpdmF0ZUNsYXciLCJyZWxheUxhYmVsIjoicmVsYXkucHJpdmF0ZWNsYXcudXMifQ
 
 Group invite URI:
-privateclaw://connect?payload=eyJ2ZXJzaW9uIjoxLCJzZXNzaW9uSWQiOiI5MjBkYWVmMy0xMmZhLTRmYTUtOTg2MS1jNjVhMjA1MmFjYjUiLCJzZXNzaW9uS2V5IjoibFBDSzNEZGh1ZTBBMkMwdGxrdTNGRWhDYWNNZlRHbktVeWYySldidmJRRSIsImFwcFdzVXJsIjoid3NzOi8vcmVsYXkucHJpdmF0ZWNsYXcudXMvd3MvYXBwP3Nlc3Npb25JZD05MjBkYWVmMy0xMmZhLTRmYTUtOTg2MS1jNjVhMjA1MmFjYjUiLCJleHBpcmVzQXQiOiIyMDI2LTEyLTI0VDAyOjI2OjQyLjc2MloiLCJncm91cE1vZGUiOnRydWUsInByb3ZpZGVyTGFiZWwiOiJQcml2YXRlQ2xhdyIsInJlbGF5TGFiZWwiOiJyZWxheS5wcml2YXRlY2xhdy51cyJ9
+privateclaw://connect?payload=eyJ2ZXJzaW9uIjoxLCJzZXNzaW9uSWQiOiIwM2QxMjRiMC0zNTVmLTRjMWMtYTFmOS04YWNmNDg1NjQ5Y2QiLCJzZXNzaW9uS2V5IjoiYmFTZGI4ak1Pem16TnRpS0RVdk1UTjBjbVIxb2RDVjR2dGF4aUJqemJaVSIsImFwcFdzVXJsIjoid3NzOi8vcmVsYXkucHJpdmF0ZWNsYXcudXMvd3MvYXBwP3Nlc3Npb25JZD0wM2QxMjRiMC0zNTVmLTRjMWMtYTFmOS04YWNmNDg1NjQ5Y2QiLCJleHBpcmVzQXQiOiIyMDI2LTEyLTI0VDAzOjA2OjQ1LjM4MVoiLCJncm91cE1vZGUiOnRydWUsInByb3ZpZGVyTGFiZWwiOiJQcml2YXRlQ2xhdyIsInJlbGF5TGFiZWwiOiJyZWxheS5wcml2YXRlY2xhdy51cyJ9
 
-WALKTHROUGH VIDEO - how the desktop side works
-Rooms are created by the desktop component, so the Mac app needs an invite first. This recording shows the real flow (desktop creates room -> iPhone joins -> encrypted messages both ways):
+WALKTHROUGH VIDEO
+Rooms are created by the desktop component, so the Mac app needs an invite first. Recording of the real flow (desktop creates room -> iPhone joins -> encrypted messages both ways):
 https://github.com/topcheer/PrivateClaw/releases/download/review-demo/hearth-v1/hearth-app-review-walkthrough.mp4
 Desktop component (free, open source): https://github.com/topcheer/PrivateClaw (Windows build on the Microsoft Store: https://apps.microsoft.com/detail/9P12LL1LT8RD). Privacy policy: https://privateclaw.us/privacy/
 
-Need a live invite? Reply via App Store Connect review messaging and we will provide one within a few hours.
+Need a live invite? Reply via App Store Connect review messaging and we will provide one within hours.
 
 WHAT'S NEW IN 0.1.22
 Fixes the issue from the previous review ("the app keeps loading after entering the invite URI"). Cause: the earlier invites were hosted on a room computer whose desktop component had gone offline, and the app kept retrying silently, its connection status hidden below the fold of the pairing card. Now a first-time join that cannot succeed ends right away with an actionable message under the invite field ("The room's host computer is offline. Ask the room owner to start OpenClaw, then try again."), Join stays available to retry, and the app stops by itself if the relay or host never answers. No account, network or privacy change. Support: https://privateclaw.us/support/
 
-These invites were created fresh for this submission; their host is online around the clock.
+These invites were created fresh for this submission; their host is online 24/7.

@@ -19,16 +19,16 @@ Group invite URI:
 privateclaw://connect?payload=eyJ2ZXJzaW9uIjoxLCJzZXNzaW9uSWQiOiJmNTRiMzI5Zi1hYTc1LTRiN2EtOGVkNS0wNzZmNDdjZDRkY2YiLCJzZXNzaW9uS2V5IjoiZVNHa3pzLXktazV2TGllMkU2TDgyOTYtUlk0Q2Nsc2pVcFhnQk54MHBCSSIsImFwcFdzVXJsIjoid3NzOi8vcmVsYXkucHJpdmF0ZWNsYXcudXMvd3MvYXBwP3Nlc3Npb25JZD1mNTRiMzI5Zi1hYTc1LTRiN2EtOGVkNS0wNzZmNDdjZDRkY2YiLCJleHBpcmVzQXQiOiIyMDI2LTEyLTI0VDAwOjEwOjE3LjU1MloiLCJncm91cE1vZGUiOnRydWUsInByb3ZpZGVyTGFiZWwiOiJQcml2YXRlQ2xhdyIsInJlbGF5TGFiZWwiOiJyZWxheS5wcml2YXRlY2xhdy51cyJ9
 
 WALKTHROUGH VIDEO - how the desktop side works
-Rooms are created by the desktop component, so the Mac app needs an invite before it can open a room. This recording shows the real flow end to end (desktop component creates the room -> iPhone joins -> messages flow both ways, encrypted):
+Rooms are created by the desktop component, so the Mac app needs an invite first. This recording shows the real flow (desktop creates the room -> iPhone joins -> encrypted messages both ways):
 https://github.com/topcheer/PrivateClaw/releases/download/review-demo/hearth-v1/hearth-app-review-walkthrough.mp4
-The desktop component is free and open source: https://github.com/topcheer/PrivateClaw (Windows build on the Microsoft Store: https://apps.microsoft.com/detail/9P12LL1LT8RD). Privacy policy: https://privateclaw.us/privacy/
+Desktop component (free, open source): https://github.com/topcheer/PrivateClaw (Windows build on the Microsoft Store: https://apps.microsoft.com/detail/9P12LL1LT8RD). Privacy policy: https://privateclaw.us/privacy/
 
-If you would like a live invite for this build, reply through App Store Connect review messaging and we will provide a fresh one within a few hours (it can be made permanent for review).
+Need a live invite? Reply through App Store Connect review messaging and we will provide one within a few hours.
 
 WHAT'S NEW IN 0.1.22
-Fixes the issue from the previous review ("the app keeps loading after entering the invite URI"). Cause: the review invites had been hosted on a room computer whose desktop component had gone offline, and the app kept retrying the relay silently, with its connection status hidden below the fold of the pairing card. In 0.1.22 a first-time join that cannot succeed now ends right away with a message the user can act on - "The room's host computer is offline. Ask the room owner to start OpenClaw, then try again." - shown directly under the invite field together with the Join button, so it can be retried. Joining shows relay/handshake/joined progress with a Cancel button that stays visible at the default window size, and the app also stops on its own if the relay or the room host never answers (instead of spinning forever). No account, network, or privacy behaviour changed. Support page: https://privateclaw.us/support/
+Fixes the issue from the previous review ("the app keeps loading after entering the invite URI"). Cause: the earlier invites were hosted on a room computer whose desktop component had gone offline, and the app kept retrying the relay silently, its connection status hidden below the fold of the pairing card. Now a first-time join that cannot succeed ends right away with an actionable message under the invite field ("The room's host computer is offline. Ask the room owner to start OpenClaw, then try again."), Join stays available to retry, and the app stops by itself if the relay or host never answers. No account, network or privacy change. Support: https://privateclaw.us/support/
 
-The invites above were created fresh for this submission and their room computer is online; if a join ever shows the host-offline message, reply through review messaging and we will issue a fresh invite within a few hours.
+The invites above were created fresh for this submission and their room computer is online.
 
 PREVIOUSLY, IN 0.1.21
-This version refreshes the app's user experience only: a first-run guide, step-wise connection progress with Cancel, readable connection errors, a dedicated session panel with a Renew button, grouped messages with date separators, and a composer that only shows actions that work in the current state. No new account, purchase, data collection, or permission is involved.
+UX refresh only: first-run guide, connection progress with Cancel, readable connection errors, a session panel with Renew, grouped messages. No new account, purchase, data collection, or permission.

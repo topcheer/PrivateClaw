@@ -69,6 +69,8 @@ shots were used to check the layout.
 The roadmap from the first review is fully shipped. Store screenshots were
 regenerated for 0.1.21 from the real app (the iPad status-bar date, a simulator
 limitation, is now painted over by `retouch_ipad_status_bar`). The first-launch
-tour is in place; a real-app screenshot pass of the tour inside the isolated
-test VM is still worth doing once that VM is free. Nothing else is pending on
-the UX side.
+tour was also checked on the real macOS app inside the shared test VM
+(`deskora-tests`, 2026-12-20): pages 1-3 with real fonts and icons, Get started
+lands on the pairing screen, the tour does not return after a relaunch, and
+Help → Watch the intro again opens it as a route that Escape closes. Nothing is
+pending on the UX side.

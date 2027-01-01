@@ -1,3 +1,4 @@
+Nueva guía de primer inicio: tres páginas breves explican qué es Hearth Room y te llevan a la pantalla de emparejamiento para unirte a tu primera sala. Puedes volver a verla en Ayuda > Ver la introducción de nuevo.
 Unirse a una sala ya no gira infinitamente: si el equipo anfitrión de la sala está desconectado o no responde, la app lo indica justo debajo del campo de invitación y puedes simplemente volver a intentarlo.
 El progreso de conexión y su botón Cancelar permanecen visibles con el tamaño de ventana predeterminado, y la app se detiene sola cuando el relé o el anfitrión de la sala no responden a tiempo.
 ¿Preguntas o un problema al unirte? Consulta privateclaw.us/support para obtener ayuda paso a paso.

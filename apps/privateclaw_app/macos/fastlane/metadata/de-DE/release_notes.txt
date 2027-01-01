@@ -1,3 +1,4 @@
+Neue Einführung beim ersten Start: drei kurze Seiten erklären Hearth Room, dann landest du direkt im Pairing-Bildschirm für deinen ersten Raum. Jederzeit über „Hilfe > Intro erneut ansehen“ abspielbar.
 Der Beitritt zu einem Raum dreht sich nicht mehr endlos: Ist der Host-Computer des Raums offline oder antwortet nicht, zeigt die App dies direkt unter dem Einladungsfeld an und du kannst es einfach erneut versuchen.
 Verbindungsfortschritt und die Schaltfläche „Abbrechen“ bleiben bei der Standardfenstergröße sichtbar, und die App stoppt von selbst, wenn das Relay oder der Raum-Host nicht rechtzeitig antwortet.
 Fragen oder ein hängender Beitritt? Siehe privateclaw.us/support für Schritt-für-Schritt-Hilfe.

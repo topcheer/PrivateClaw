@@ -1,3 +1,4 @@
+Nouvelle visite guidée au premier lancement : trois pages courtes présentent Hearth Room, puis vous arrivez sur l'écran d'appairage pour rejoindre votre première salle. Rejouable à tout moment via Aide > Revoir l'introduction.
 Rejoindre une salle ne tourne plus indéfiniment : si l'ordinateur hôte de la salle est hors ligne ou ne répond pas, l'app l'indique juste sous le champ d'invitation et vous pouvez simplement réessayer.
 La progression de la connexion et son bouton Annuler restent visibles à la taille de fenêtre par défaut, et l'app s'arrête d'elle-même lorsque le relais ou l'hôte de la salle ne répond pas à temps.
 Des questions ou un blocage lors de la connexion ? Consultez privateclaw.us/support pour une aide étape par étape.

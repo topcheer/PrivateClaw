@@ -1,3 +1,4 @@
+Hướng dẫn lần đầu mới: ba trang ngắn giới thiệu Hearth Room rồi đưa bạn thẳng đến màn hình ghép đôi để tham gia phòng đầu tiên. Xem lại bất cứ lúc nào trong Trợ giúp > Xem lại phần giới thiệu.
 Việc tham gia phòng không còn tải mãi nữa: nếu máy chủ của phòng ngoại tuyến hoặc không phản hồi, ứng dụng sẽ thông báo ngay dưới ô lời mời và bạn có thể thử lại một cách đơn giản.
 Tiến trình kết nối và nút Hủy vẫn hiển thị ở kích thước cửa sổ mặc định, và ứng dụng sẽ tự dừng khi relay hoặc máy chủ phòng không phản hồi kịp thời.
 Có câu hỏi hoặc không tham gia được? Xem privateclaw.us/support để được hướng dẫn từng bước.

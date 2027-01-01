@@ -1,3 +1,4 @@
+New first-launch tour: three short pages explain what Hearth Room is, then land you on the pairing screen to join your first room. Replay it anytime from Help > Watch the intro again.
 Joining a room no longer spins forever: if the room's host computer is offline or never answers, the app says so right under the invite field and you can simply try again.
 Connection progress and its Cancel button stay visible at the default window size, and the app stops by itself when the relay or the room host does not answer in time.
 Questions or a stuck join? See privateclaw.us/support for step-by-step help.

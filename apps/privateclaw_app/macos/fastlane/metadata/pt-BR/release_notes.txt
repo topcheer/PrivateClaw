@@ -1,3 +1,4 @@
+Novo tour de primeira execução: três páginas curtas explicam o Hearth Room e levam você à tela de pareamento para entrar na sua primeira sala. Assista de novo em Ajuda > Ver a introdução novamente.
 Entrar em uma sala não fica mais girando para sempre: se o computador host da sala estiver offline ou não responder, o app avisa logo abaixo do campo de convite e você pode simplesmente tentar de novo.
 O progresso da conexão e o botão Cancelar permanecem visíveis no tamanho padrão da janela, e o app para sozinho quando o relay ou o host da sala não responde a tempo.
 Dúvidas ou problema para entrar? Veja privateclaw.us/support para ajuda passo a passo.

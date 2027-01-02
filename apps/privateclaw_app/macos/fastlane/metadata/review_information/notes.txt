@@ -7,17 +7,17 @@ Hearth Room is the Mac client for PrivateClaw, an open-source, invite-only, end-
 No account, sign-up, subscription, or third-party login is involved. Messages are end-to-end encrypted; the relay only ever sees ciphertext plus delivery metadata.
 
 HOW TO TEST - READY-TO-USE INVITES (attached)
-Attached: hearth-app-review-pairing-0.1.22-r2.zip with two invites, each as text and as a QR image:
+Attached: hearth-app-review-pairing-0.1.22-r3.zip with two invites, each as text and as a QR image:
 - direct-pairing.txt / direct-pairing-qr.png  (one-to-one room, default flow)
 - group-pairing.txt / group-pairing-qr.png    (group room; scan on two devices to see shared-room behaviour)
-In the Mac app, open the saved QR image on another screen and scan it, or paste the invite text into the invite field. The invites are valid until 2027-01-08. If a session nears expiry during review, use the in-app renew control or send /renew-session. On first launch the app shows a 3-page intro and lands on the pairing screen; replay it via Help > Watch the intro again.
+In the Mac app, open the saved QR image on another screen and scan it, or paste the invite text into the invite field. The invites are valid until 2027-01-09. If a session nears expiry during review, use the in-app renew control or send /renew-session. On first launch the app shows a 3-page intro and lands on the pairing screen; replay it via Help > Watch the intro again.
 Both rooms are hosted on an isolated, sandboxed Linux container running a GLM assistant (Zhipu AI) behind PrivateClaw's OpenAI-compatible bridge. It has no tools and no access to any computer, file or network beyond answering your messages. Ask it about Hearth Room or PrivateClaw, send photos/voice notes/files, and watch the encrypted replies arrive.
 
 Direct invite URI:
-privateclaw://connect?payload=eyJ2ZXJzaW9uIjoxLCJzZXNzaW9uSWQiOiI2Yzc0YTk3Ny02N2IyLTQzNTUtYmVlNi02ZWJiZDc4MTRjMDEiLCJzZXNzaW9uS2V5IjoiVHUxaVdfbjVacGk4UWZ4dlRMdFd1LXlCMlByOTBJYkMyOXdhQ1R2WVlyRSIsImFwcFdzVXJsIjoid3NzOi8vcmVsYXkucHJpdmF0ZWNsYXcudXMvd3MvYXBwP3Nlc3Npb25JZD02Yzc0YTk3Ny02N2IyLTQzNTUtYmVlNi02ZWJiZDc4MTRjMDEiLCJleHBpcmVzQXQiOiIyMDI3LTAxLTA4VDEyOjI2OjE3LjY0MloiLCJwcm92aWRlckxhYmVsIjoiUHJpdmF0ZUNsYXciLCJyZWxheUxhYmVsIjoicmVsYXkucHJpdmF0ZWNsYXcudXMifQ
+privateclaw://connect?payload=eyJ2ZXJzaW9uIjoxLCJzZXNzaW9uSWQiOiJlN2I4ZjA5OC0zMGM0LTQ3ZWYtYTVkMC1hOGM3ZTNkNWI5ZWUiLCJzZXNzaW9uS2V5IjoiRnBfLVhxdnUtZ1hQYVhkOENZNDJZZzhjaWNJY2hWYWdqaFRCU19NSXRZRSIsImFwcFdzVXJsIjoid3NzOi8vcmVsYXkucHJpdmF0ZWNsYXcudXMvd3MvYXBwP3Nlc3Npb25JZD1lN2I4ZjA5OC0zMGM0LTQ3ZWYtYTVkMC1hOGM3ZTNkNWI5ZWUiLCJleHBpcmVzQXQiOiIyMDI3LTAxLTA5VDAyOjMwOjU5LjY5OFoiLCJwcm92aWRlckxhYmVsIjoiUHJpdmF0ZUNsYXciLCJyZWxheUxhYmVsIjoicmVsYXkucHJpdmF0ZWNsYXcudXMifQ
 
 Group invite URI:
-privateclaw://connect?payload=eyJ2ZXJzaW9uIjoxLCJzZXNzaW9uSWQiOiIyZDNjNjMyOS1jYTMzLTQ5ZDYtOTE3MS00OTZkYjI3OTgzN2MiLCJzZXNzaW9uS2V5IjoiUFpIR3BUMTRGbm5HaGlVQXU1ZHpHTk1qdWxReE41RjBDS3A0UVJMelN5YyIsImFwcFdzVXJsIjoid3NzOi8vcmVsYXkucHJpdmF0ZWNsYXcudXMvd3MvYXBwP3Nlc3Npb25JZD0yZDNjNjMyOS1jYTMzLTQ5ZDYtOTE3MS00OTZkYjI3OTgzN2MiLCJleHBpcmVzQXQiOiIyMDI3LTAxLTA4VDEyOjI2OjE3Ljg0OFoiLCJncm91cE1vZGUiOnRydWUsInByb3ZpZGVyTGFiZWwiOiJQcml2YXRlQ2xhdyIsInJlbGF5TGFiZWwiOiJyZWxheS5wcml2YXRlY2xhdy51cyJ9
+privateclaw://connect?payload=eyJ2ZXJzaW9uIjoxLCJzZXNzaW9uSWQiOiIzNGQ2YzdiMS1lYTllLTRmMTItOTNkMy1mMzFmY2U3ZjU0MGEiLCJzZXNzaW9uS2V5IjoiNlVEOVpjZDdRTVFvMTB5bEh3d1h4YkE3c0s1RE52SlZCc2RBbWlBd2h6USIsImFwcFdzVXJsIjoid3NzOi8vcmVsYXkucHJpdmF0ZWNsYXcudXMvd3MvYXBwP3Nlc3Npb25JZD0zNGQ2YzdiMS1lYTllLTRmMTItOTNkMy1mMzFmY2U3ZjU0MGEiLCJleHBpcmVzQXQiOiIyMDI3LTAxLTA5VDAyOjMwOjU5LjQ5OFoiLCJncm91cE1vZGUiOnRydWUsInByb3ZpZGVyTGFiZWwiOiJQcml2YXRlQ2xhdyIsInJlbGF5TGFiZWwiOiJyZWxheS5wcml2YXRlY2xhdy51cyJ9
 
 WALKTHROUGH VIDEO
 Rooms are created by the desktop component, so the Mac app needs an invite first. Recording of the real flow (desktop creates room -> iPhone joins -> encrypted messages both ways):

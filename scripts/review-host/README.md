@@ -13,11 +13,22 @@ the review is over.
 | Service | `hearth-review-host` (`ecf55d2d-1073-4cf5-8c1c-844f1267e1a6`), image `node:22-bookworm-slim`, us-west2 ×1 |
 | Start command | `npm i -g @privateclaw/privateclaw@0.1.62`, then two `privateclaw-provider pair --foreground --ttl-ms 604800000` (direct + `--group`), `OPENCLAW_STATE_DIR=/data/openclaw-state` |
 | Bridge env (exported in the start command) | `PRIVATECLAW_BRIDGE_MODE=openai-compatible`, `PRIVATECLAW_GATEWAY_CHAT_COMPLETIONS_URL=https://open.bigmodel.cn/api/coding/paas/v4/chat/completions`, `PRIVATECLAW_GATEWAY_MODEL=glm-5`, `PRIVATECLAW_GATEWAY_API_KEY=<owner's Zhipu key>`, `PRIVATECLAW_GATEWAY_SYSTEM_PROMPT=<review persona>` |
+| Secret hygiene | The API key sits in the start command only because the Railway MCP was believed to have no variable tool. It does (`mcp__railway__set-variables` / `list-variables`) — for the next host put `PRIVATECLAW_GATEWAY_API_KEY` in a service variable (masked in the console) and keep the start command key-free. Any variable/start-command change redeploys the service → new sessions.
 | Relay | default production `https://relay.privateclaw.us` |
 | Sessions | created at container start, valid 7 days; invite URIs are in the service logs (`Invite URI:` lines) |
 
 A container restart creates **new** sessions, so the review notes must be updated whenever the host is
 restarted/redeployed. There is no volume: the QR PNGs the provider writes live only inside the container.
+
+Check whether it restarted while a review is in flight (read-only, Railway MCP `railql-query` on the
+project/environment above — there is no plain `logs` tool):
+
+```
+logs{service="hearth-review-host" message:session_created}     # startDate = last check
+```
+
+Any `session_created` row newer than the boot that produced the invites in App Store Connect means the
+invites are dead: redo steps 1–4 and update the notes + attachment on the **same** review submission.
 
 ## Procedure for a new submission
 
@@ -34,7 +45,13 @@ restarted/redeployed. There is no volume: the QR PNGs the provider writes live o
 ## Teardown
 
 Delete the Railway project `privateclaw-review-host` (or just the service). The relay sessions expire by
-themselves when the host is gone.
+themselves when the host is gone. Do this once the version is approved and released — the start command
+still contains the gateway key, so the project should not outlive the review.
+
+If the submission is **rejected**, do not create a new review submission: resolve the items on the
+existing `UNRESOLVED_ISSUES` submission (`reviewSubmissionItems_updateInstance {resolved:true}`) and
+re-submit that same submission. A 409 "Version is not ready" means the version item is not yet
+`READY_FOR_REVIEW`, not that Resolution Center needs a reply.
 
 ## Gotcha learned on 2027-01-01
 
